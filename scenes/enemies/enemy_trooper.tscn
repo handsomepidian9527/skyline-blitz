@@ -1,0 +1,42 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy_shield.gd" id="1_shield"]
+[ext_resource type="Shader" path="res://assets/shaders/hit_flash.gdshader" id="2_flash"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/units/trooper_frames.tres" id="3_frames"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flash"]
+shader = ExtResource("2_flash")
+shader_parameter/flash = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(30, 76)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hit"]
+size = Vector2(30, 60)
+
+[node name="EnemyTrooper" type="CharacterBody2D"]
+z_index = 1
+script = ExtResource("1_shield")
+max_hp = 6
+points = 250
+aim_offset = Vector2(0, -44)
+death_fx_offset = Vector2(0, -40)
+death_fx_size = 0.8
+alert_offset = Vector2(0, -96)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_flash")
+position = Vector2(0, -42)
+sprite_frames = ExtResource("3_frames")
+animation = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -38)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Hitbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, -30)
+shape = SubResource("RectangleShape2D_hit")

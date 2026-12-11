@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1_wd"]
+[ext_resource type="PackedScene" path="res://scenes/projectiles/cpp_bolt.tscn" id="2_bolt"]
+
+[resource]
+script = ExtResource("1_wd")
+id = &"cpp"
+display_name = "C++ RAIL CANNON"
+pickup_callout = "C++: RAIL CANNON"
+hud_color = Color(0.25, 0.65, 1, 1)
+icon_id = &"cpp"
+sprite_set = &"while"
+projectile_scene = ExtResource("2_bolt")
+damage = 12
+fire_interval = 0.34
+tap_interval = 0.18
+projectile_speed = 920.0
+max_ammo = 15
+sfx = &"shoot_for"
+eject_shell = false
+flash_scale = 1.15
+shake = 0.04

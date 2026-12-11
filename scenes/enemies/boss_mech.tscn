@@ -1,0 +1,71 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/boss_mech.gd" id="1_boss"]
+[ext_resource type="Shader" path="res://assets/shaders/hit_flash.gdshader" id="2_flash"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/bosses/mech_frames.tres" id="3_frames"]
+[ext_resource type="Script" path="res://scripts/enemies/boss_part.gd" id="4_part"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flash"]
+shader = ExtResource("2_flash")
+shader_parameter/flash = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(106, 168)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hit"]
+size = Vector2(106, 196)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_missile_pod"]
+size = Vector2(46, 42)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floppy_cannon"]
+size = Vector2(42, 28)
+
+[node name="BossMech" type="CharacterBody2D"]
+z_index = 1
+script = ExtResource("1_boss")
+max_hp = 160
+points = 5000
+contact_damage = 1
+boss_title = "LEGACY MAINFRAME MECH"
+aim_offset = Vector2(0, -130)
+death_fx_offset = Vector2(0, -120)
+death_fx_size = 2.0
+stun_resist = 0.5
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_flash")
+position = Vector2(0, -110)
+sprite_frames = ExtResource("3_frames")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(4, -116)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Hitbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(4, -108)
+shape = SubResource("RectangleShape2D_hit")
+
+[node name="MissilePod" type="Area2D" parent="."]
+position = Vector2(70, -184)
+script = ExtResource("4_part")
+part_id = &"missile_pod"
+max_hp = 40
+hit_radius = 44.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MissilePod"]
+shape = SubResource("RectangleShape2D_missile_pod")
+
+[node name="FloppyCannon" type="Area2D" parent="."]
+position = Vector2(-25, -126)
+script = ExtResource("4_part")
+part_id = &"floppy_cannon"
+max_hp = 36
+hit_radius = 42.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloppyCannon"]
+shape = SubResource("RectangleShape2D_floppy_cannon")

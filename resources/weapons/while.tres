@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1_wd"]
+
+[resource]
+script = ExtResource("1_wd")
+id = &"while"
+display_name = "WHILE TRUE"
+pickup_callout = "WHILE(TRUE): BEAM"
+hud_color = Color(0.82, 0.44, 1, 1)
+sprite_set = &"while"
+fire_mode = 1
+damage = 1
+max_ammo = 100
+sfx = &"laser_while"
+eject_shell = false
+beam_range = 640.0
+beam_width = 10.0
+beam_tick = 0.08
+beam_color = Color(0.82, 0.44, 1, 1)

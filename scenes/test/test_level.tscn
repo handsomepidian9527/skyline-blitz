@@ -1,0 +1,275 @@
+[gd_scene load_steps=25 format=3]
+
+[ext_resource type="Script" path="res://scenes/test/test_level.gd" id="1_level"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/sky.png" id="2_sky"]
+[ext_resource type="Script" path="res://scripts/world/block.gd" id="3_block"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4_player"]
+[ext_resource type="Script" path="res://scenes/test/training_dummy.gd" id="5_dummy"]
+[ext_resource type="Script" path="res://scenes/test/spike_hazard.gd" id="6_spike"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="7_hud"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/far_city.png" id="8_far"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/mid_industrial.png" id="9_mid"]
+[ext_resource type="Texture2D" path="res://assets/sprites/world/dummy.png" id="10_dummy_tex"]
+[ext_resource type="Shader" path="res://assets/shaders/hit_flash.gdshader" id="11_flash"]
+[ext_resource type="Script" path="res://scripts/ui/pixel_label.gd" id="12_pl"]
+[ext_resource type="Script" path="res://scripts/world/scroll_camera.gd" id="13_cam"]
+[ext_resource type="Script" path="res://scripts/world/combat_zone.gd" id="14_zone"]
+[ext_resource type="Script" path="res://scripts/pickups/supply_crate.gd" id="15_crate"]
+[ext_resource type="Resource" path="res://resources/weapons/for.tres" id="16_for"]
+[ext_resource type="Resource" path="res://resources/weapons/nest.tres" id="17_nest"]
+[ext_resource type="Resource" path="res://resources/weapons/while.tres" id="18_while"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_bug.tscn" id="19_bug"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_turret.tscn" id="20_turret"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss_mech.tscn" id="21_boss"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dummy"]
+shader = ExtResource("11_flash")
+shader_parameter/flash = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dummy"]
+size = Vector2(32, 76)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_spike"]
+size = Vector2(48, 8)
+
+[node name="TestLevel" type="Node2D"]
+script = ExtResource("1_level")
+
+[node name="SkyLayer" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="Sky" type="TextureRect" parent="SkyLayer"]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = ExtResource("2_sky")
+
+[node name="FarCity" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.15, 1)
+repeat_size = Vector2(640, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="FarCity"]
+texture = ExtResource("8_far")
+centered = false
+
+[node name="MidIndustrial" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.4, 1)
+repeat_size = Vector2(640, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="MidIndustrial"]
+texture = ExtResource("9_mid")
+centered = false
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Ground" type="StaticBody2D" parent="World"]
+position = Vector2(-64, 310)
+script = ExtResource("3_block")
+size = Vector2(3768, 90)
+
+[node name="LeftWall" type="StaticBody2D" parent="World"]
+position = Vector2(-16, 0)
+script = ExtResource("3_block")
+size = Vector2(16, 310)
+style = 3
+
+[node name="RightWall" type="StaticBody2D" parent="World"]
+position = Vector2(3640, 0)
+script = ExtResource("3_block")
+size = Vector2(16, 310)
+style = 3
+
+[node name="PlatformLow" type="StaticBody2D" parent="World"]
+position = Vector2(266, 235)
+script = ExtResource("3_block")
+size = Vector2(128, 12)
+style = 1
+
+[node name="PlatformHigh" type="StaticBody2D" parent="World"]
+position = Vector2(440, 160)
+script = ExtResource("3_block")
+size = Vector2(128, 12)
+style = 1
+
+[node name="Crate" type="StaticBody2D" parent="World"]
+position = Vector2(590, 278)
+script = ExtResource("3_block")
+size = Vector2(64, 32)
+style = 2
+
+[node name="PlatformZ1" type="StaticBody2D" parent="World"]
+position = Vector2(1580, 235)
+script = ExtResource("3_block")
+size = Vector2(140, 12)
+style = 1
+
+[node name="PlatformZ2" type="StaticBody2D" parent="World"]
+position = Vector2(2330, 220)
+script = ExtResource("3_block")
+size = Vector2(150, 12)
+style = 1
+
+[node name="PlatformBoss" type="StaticBody2D" parent="World"]
+position = Vector2(3060, 225)
+script = ExtResource("3_block")
+size = Vector2(120, 12)
+style = 1
+
+[node name="Spikes" type="Area2D" parent="World"]
+position = Vector2(700, 310)
+script = ExtResource("6_spike")
+width = 48.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Spikes"]
+position = Vector2(24, -4)
+shape = SubResource("RectangleShape2D_spike")
+
+[node name="Dummies" type="Node2D" parent="."]
+
+[node name="Dummy1" type="StaticBody2D" parent="Dummies"]
+position = Vector2(213, 310)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("5_dummy")
+
+[node name="Sprite2D" type="Sprite2D" parent="Dummies/Dummy1"]
+material = SubResource("ShaderMaterial_dummy")
+position = Vector2(0, -43)
+texture = ExtResource("10_dummy_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dummies/Dummy1"]
+position = Vector2(0, -38)
+shape = SubResource("RectangleShape2D_dummy")
+
+[node name="Dummy2" type="StaticBody2D" parent="Dummies"]
+position = Vector2(504, 160)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("5_dummy")
+
+[node name="Sprite2D" type="Sprite2D" parent="Dummies/Dummy2"]
+material = SubResource("ShaderMaterial_dummy")
+position = Vector2(0, -43)
+texture = ExtResource("10_dummy_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dummies/Dummy2"]
+position = Vector2(0, -38)
+shape = SubResource("RectangleShape2D_dummy")
+
+[node name="Crates" type="Node2D" parent="."]
+
+[node name="CrateFor" type="StaticBody2D" parent="Crates"]
+position = Vector2(790, 310)
+script = ExtResource("15_crate")
+drop_kind = 0
+weapon = ExtResource("16_for")
+
+[node name="CrateNest" type="StaticBody2D" parent="Crates"]
+position = Vector2(850, 310)
+script = ExtResource("15_crate")
+drop_kind = 0
+weapon = ExtResource("17_nest")
+
+[node name="CrateWhile" type="StaticBody2D" parent="Crates"]
+position = Vector2(910, 310)
+script = ExtResource("15_crate")
+drop_kind = 0
+weapon = ExtResource("18_while")
+
+[node name="CratePython" type="StaticBody2D" parent="Crates"]
+position = Vector2(970, 310)
+script = ExtResource("15_crate")
+drop_kind = 1
+powerup_id = &"python"
+
+[node name="CrateJava" type="StaticBody2D" parent="Crates"]
+position = Vector2(1030, 310)
+script = ExtResource("15_crate")
+drop_kind = 1
+powerup_id = &"java"
+
+[node name="CrateKotlin" type="StaticBody2D" parent="Crates"]
+position = Vector2(1090, 310)
+script = ExtResource("15_crate")
+drop_kind = 1
+powerup_id = &"kotlin"
+
+[node name="CrateBomb" type="StaticBody2D" parent="Crates"]
+position = Vector2(1150, 310)
+script = ExtResource("15_crate")
+drop_kind = 2
+bomb_amount = 5
+
+[node name="Zone1" type="Node2D" parent="."]
+position = Vector2(1250, 0)
+script = ExtResource("14_zone")
+lock_center_x = 1560.0
+camera_path = NodePath("../Camera")
+
+[node name="Bug1" parent="Zone1" instance=ExtResource("19_bug")]
+position = Vector2(330, 310)
+
+[node name="Turret1" parent="Zone1" instance=ExtResource("20_turret")]
+position = Vector2(400, 235)
+
+[node name="Bug2" parent="Zone1" instance=ExtResource("19_bug")]
+position = Vector2(560, 310)
+
+[node name="Zone2" type="Node2D" parent="."]
+position = Vector2(2050, 0)
+script = ExtResource("14_zone")
+lock_center_x = 2360.0
+camera_path = NodePath("../Camera")
+
+[node name="Turret2" parent="Zone2" instance=ExtResource("20_turret")]
+position = Vector2(220, 310)
+
+[node name="Bug3" parent="Zone2" instance=ExtResource("19_bug")]
+position = Vector2(380, 310)
+
+[node name="Turret3" parent="Zone2" instance=ExtResource("20_turret")]
+position = Vector2(355, 220)
+first_shot_delay = 1.8
+
+[node name="Bug4" parent="Zone2" instance=ExtResource("19_bug")]
+position = Vector2(560, 310)
+
+[node name="Bug5" parent="Zone2" instance=ExtResource("19_bug")]
+position = Vector2(600, 310)
+
+[node name="BossZone" type="Node2D" parent="."]
+position = Vector2(2960, 0)
+script = ExtResource("14_zone")
+lock_center_x = 3320.0
+camera_path = NodePath("../Camera")
+boss_fight = true
+
+[node name="Boss" parent="BossZone" instance=ExtResource("21_boss")]
+position = Vector2(500, 310)
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+position = Vector2(80, 310)
+
+[node name="Camera" type="Camera2D" parent="."]
+script = ExtResource("13_cam")
+target_path = NodePath("../Player")
+level_right = 3640.0
+
+[node name="Projectiles" type="Node2D" parent="." groups=["projectile_container"]]
+
+[node name="HUD" parent="." instance=ExtResource("7_hud")]
+
+[node name="Help" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 6.0
+offset_top = 326.0
+offset_right = 634.0
+offset_bottom = 357.0
+mouse_filter = 2
+script = ExtResource("12_pl")
+text = "A/D MOVE  S CROUCH  W AIM UP  SPACE JUMP  S+SPACE DROP  R RESTART\nJ SHOOT/MELEE  Q BREAK BOMB  E AI OVERDRIVE  SHOOT CRATES FOR LOOT"
+style = 1

@@ -1,0 +1,133 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/ui/pixel_label.gd" id="2_pl"]
+
+[node name="HUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="Control" parent="Root"]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Fx" type="Control" parent="Root"]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="OneUp" type="Control" parent="Root"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+script = ExtResource("2_pl")
+text = "1UP"
+style = 2
+
+[node name="Score" type="Control" parent="Root"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 32.0
+offset_top = 6.0
+offset_right = 42.0
+offset_bottom = 16.0
+mouse_filter = 2
+script = ExtResource("2_pl")
+text = "0000000"
+pixel_scale = 2
+
+[node name="Multiplier" type="Control" parent="Root"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 146.0
+offset_top = 10.0
+offset_right = 156.0
+offset_bottom = 20.0
+mouse_filter = 2
+script = ExtResource("2_pl")
+text = "X2"
+style = 3
+
+[node name="WeaponName" type="Control" parent="Root"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 226.0
+offset_top = 10.0
+offset_right = 236.0
+offset_bottom = 20.0
+mouse_filter = 2
+script = ExtResource("2_pl")
+text = "PISTOL"
+style = 3
+
+[node name="ArmsValue" type="Control" parent="Root"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 216.0
+offset_top = 37.0
+offset_right = 226.0
+offset_bottom = 47.0
+mouse_filter = 2
+script = ExtResource("2_pl")
+text = "INF"
+pixel_scale = 2
+
+[node name="BombValue" type="Control" parent="Root"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 300.0
+offset_top = 37.0
+offset_right = 310.0
+offset_bottom = 47.0
+mouse_filter = 2
+script = ExtResource("2_pl")
+text = "10"
+pixel_scale = 2
+
+[node name="FTJ" type="Control" parent="Root"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 476.0
+offset_top = 28.0
+offset_right = 636.0
+offset_bottom = 68.0
+mouse_filter = 2
+
+[node name="Title" type="Control" parent="Root/FTJ"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 62.0
+offset_bottom = 22.0
+mouse_filter = 2
+script = ExtResource("2_pl")
+text = "FTJ!"
+pixel_scale = 2
+
+[node name="Sub" type="Control" parent="Root/FTJ"]
+layout_mode = 3
+anchors_preset = 0
+offset_top = 26.0
+offset_right = 100.0
+offset_bottom = 37.0
+mouse_filter = 2
+script = ExtResource("2_pl")
+text = "FUEL THE JET!"
+style = 2
+
+[node name="Arrow" type="AnimatedSprite2D" parent="Root/FTJ"]
+position = Vector2(112, 12)

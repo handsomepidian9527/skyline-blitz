@@ -1,0 +1,9 @@
+.godot/
+/build/
+/dist/
+/export/
+*.tmp
+.DS_Store
+
+.scratch/
+.backups/

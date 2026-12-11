@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon_data.gd" id="1_wd"]
+[ext_resource type="PackedScene" path="res://scenes/projectiles/player_bullet.tscn" id="2_pb"]
+
+[resource]
+script = ExtResource("1_wd")
+id = &"pistol"
+display_name = "PISTOL"
+hud_color = Color(1, 0.95, 0.66, 1)
+projectile_scene = ExtResource("2_pb")
+damage = 1
+fire_interval = 0.22
+tap_interval = 0.2
+projectile_speed = 700.0
+max_ammo = -1
+sfx = &"shoot_pistol"

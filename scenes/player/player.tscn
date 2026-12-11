@@ -1,0 +1,65 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scenes/player/player.gd" id="1_player"]
+[ext_resource type="Shader" path="res://assets/shaders/hero_palette.gdshader" id="2_flash"]
+[ext_resource type="Script" path="res://scripts/weapons/weapon_controller.gd" id="3_wc"]
+[ext_resource type="Resource" path="res://resources/weapons/pistol.tres" id="4_pistol"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/player/hero_pistol_frames.tres" id="5_frames"]
+[ext_resource type="Script" path="res://scripts/powerups/buff_controller.gd" id="6_buffs"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ai_drone.tscn" id="7_drone"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/units/tank_frames.tres" id="8_tank"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flash"]
+shader = ExtResource("2_flash")
+shader_parameter/flash = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(30, 78)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_melee"]
+size = Vector2(60, 108)
+
+[node name="Player" type="CharacterBody2D"]
+z_index = 2
+collision_layer = 4
+collision_mask = 3
+floor_snap_length = 8.0
+script = ExtResource("1_player")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_flash")
+position = Vector2(0, -56)
+sprite_frames = ExtResource("5_frames")
+animation = &"idle"
+
+[node name="TankSprite" type="AnimatedSprite2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_flash")
+position = Vector2(0, -46)
+sprite_frames = ExtResource("8_tank")
+animation = &"idle"
+
+[node name="BodyShape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -39)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Muzzle" type="Marker2D" parent="."]
+position = Vector2(38, -53)
+
+[node name="MeleeArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeArea"]
+position = Vector2(35, -54)
+shape = SubResource("RectangleShape2D_melee")
+
+[node name="WeaponController" type="Node2D" parent="."]
+script = ExtResource("3_wc")
+default_weapon = ExtResource("4_pistol")
+
+[node name="BuffController" type="Node" parent="."]
+script = ExtResource("6_buffs")
+
+[node name="AIDrone" parent="." instance=ExtResource("7_drone")]

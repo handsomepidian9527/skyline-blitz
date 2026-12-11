@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/boss_tank.gd" id="1_boss"]
+[ext_resource type="Shader" path="res://assets/shaders/hit_flash.gdshader" id="2_flash"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/bosses/tank_frames.tres" id="3_frames"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flash"]
+shader = ExtResource("2_flash")
+shader_parameter/flash = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(180, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hit"]
+size = Vector2(204, 100)
+
+[node name="BossTank" type="CharacterBody2D"]
+z_index = 1
+script = ExtResource("1_boss")
+max_hp = 72
+points = 2200
+contact_damage = 1
+boss_title = "DEPLOY SERVER TANK"
+uses_gravity = false
+aim_offset = Vector2(0, -52)
+death_fx_offset = Vector2(0, -48)
+death_fx_size = 1.4
+stun_resist = 0.65
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_flash")
+position = Vector2(0, -60)
+sprite_frames = ExtResource("3_frames")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -50)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Hitbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, -52)
+shape = SubResource("RectangleShape2D_hit")

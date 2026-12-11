@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/ai_drone.gd" id="1_drone"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/units/drone_frames.tres" id="2_frames"]
+
+[node name="AIDrone" type="Node2D"]
+script = ExtResource("1_drone")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_frames")

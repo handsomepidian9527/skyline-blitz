@@ -1,0 +1,797 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/game_level.gd" id="1_level"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/sky.png" id="2_sky"]
+[ext_resource type="Script" path="res://scripts/world/block.gd" id="3_block"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="7_hud"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/far_city.png" id="8_far"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/mid_industrial.png" id="9_mid"]
+[ext_resource type="Script" path="res://scripts/world/scroll_camera.gd" id="13_cam"]
+[ext_resource type="Script" path="res://scripts/world/combat_zone.gd" id="14_zone"]
+[ext_resource type="Script" path="res://scripts/pickups/supply_crate.gd" id="15_crate"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_bug.tscn" id="19_bug"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_turret.tscn" id="20_turret"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss_mech.tscn" id="21_boss"]
+[ext_resource type="PackedScene" path="res://scenes/pickups/pow_engineer.tscn" id="22_pow"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_fog.tscn" id="23_fog"]
+[ext_resource type="Script" path="res://scripts/world/breakable_cover.gd" id="24_cover"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_trooper.tscn" id="25_trooper"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_para.tscn" id="26_para"]
+[ext_resource type="Script" path="res://scripts/world/explosive_barrel.gd" id="27_barrel"]
+[ext_resource type="Script" path="res://scripts/world/server_tower.gd" id="28_tower"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss_tank.tscn" id="29_boss_tank"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss_carrier.tscn" id="30_boss_carrier"]
+
+[node name="GameLevel" type="Node2D"]
+script = ExtResource("1_level")
+
+[node name="SkyLayer" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="Sky" type="TextureRect" parent="SkyLayer"]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = ExtResource("2_sky")
+
+[node name="FarCity" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.15, 1)
+repeat_size = Vector2(640, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="FarCity"]
+texture = ExtResource("8_far")
+centered = false
+
+[node name="MidIndustrial" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.4, 1)
+repeat_size = Vector2(640, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="MidIndustrial"]
+texture = ExtResource("9_mid")
+centered = false
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Ground" type="StaticBody2D" parent="World"]
+position = Vector2(-64, 310)
+script = ExtResource("3_block")
+size = Vector2(9312, 90)
+
+[node name="LeftWall" type="StaticBody2D" parent="World"]
+position = Vector2(-16, 0)
+script = ExtResource("3_block")
+size = Vector2(16, 310)
+style = 3
+
+[node name="RightWall" type="StaticBody2D" parent="World"]
+position = Vector2(9120, 0)
+script = ExtResource("3_block")
+size = Vector2(16, 310)
+style = 3
+
+[node name="CoverCrate" type="StaticBody2D" parent="World"]
+position = Vector2(300, 278)
+script = ExtResource("24_cover")
+size = Vector2(64, 32)
+
+[node name="WarmP1" type="StaticBody2D" parent="World"]
+position = Vector2(620, 235)
+script = ExtResource("3_block")
+size = Vector2(140, 12)
+style = 1
+
+[node name="Z1Cover" type="StaticBody2D" parent="World"]
+position = Vector2(1320, 278)
+script = ExtResource("24_cover")
+size = Vector2(32, 32)
+
+[node name="Z1P1" type="StaticBody2D" parent="World"]
+position = Vector2(1400, 235)
+script = ExtResource("3_block")
+size = Vector2(140, 12)
+style = 1
+
+[node name="SecAP1" type="StaticBody2D" parent="World"]
+position = Vector2(2120, 235)
+script = ExtResource("3_block")
+size = Vector2(150, 12)
+style = 1
+
+[node name="Z2P1" type="StaticBody2D" parent="World"]
+position = Vector2(2580, 235)
+script = ExtResource("3_block")
+size = Vector2(150, 12)
+style = 1
+
+[node name="Z2P2" type="StaticBody2D" parent="World"]
+position = Vector2(2730, 160)
+script = ExtResource("3_block")
+size = Vector2(120, 12)
+style = 1
+
+[node name="Z2Cover" type="StaticBody2D" parent="World"]
+position = Vector2(2500, 278)
+script = ExtResource("24_cover")
+size = Vector2(32, 32)
+
+[node name="SecBP1" type="StaticBody2D" parent="World"]
+position = Vector2(3330, 235)
+script = ExtResource("3_block")
+size = Vector2(130, 12)
+style = 1
+
+[node name="Z3P1" type="StaticBody2D" parent="World"]
+position = Vector2(3850, 235)
+script = ExtResource("3_block")
+size = Vector2(140, 12)
+style = 1
+
+[node name="Z3Cover" type="StaticBody2D" parent="World"]
+position = Vector2(3750, 278)
+script = ExtResource("24_cover")
+size = Vector2(64, 32)
+
+[node name="SecCP1" type="StaticBody2D" parent="World"]
+position = Vector2(4560, 235)
+script = ExtResource("3_block")
+size = Vector2(150, 12)
+style = 1
+
+[node name="SecCP2" type="StaticBody2D" parent="World"]
+position = Vector2(4700, 160)
+script = ExtResource("3_block")
+size = Vector2(120, 12)
+style = 1
+
+[node name="Z4P1" type="StaticBody2D" parent="World"]
+position = Vector2(4960, 235)
+script = ExtResource("3_block")
+size = Vector2(120, 12)
+style = 1
+
+[node name="Z4P2" type="StaticBody2D" parent="World"]
+position = Vector2(5100, 160)
+script = ExtResource("3_block")
+size = Vector2(120, 12)
+style = 1
+
+[node name="Z4P3" type="StaticBody2D" parent="World"]
+position = Vector2(5270, 235)
+script = ExtResource("3_block")
+size = Vector2(120, 12)
+style = 1
+
+[node name="SecDP1" type="StaticBody2D" parent="World"]
+position = Vector2(5650, 235)
+script = ExtResource("3_block")
+size = Vector2(140, 12)
+style = 1
+
+[node name="Z5P1" type="StaticBody2D" parent="World"]
+position = Vector2(6200, 235)
+script = ExtResource("3_block")
+size = Vector2(140, 12)
+style = 1
+
+[node name="Z5P2" type="StaticBody2D" parent="World"]
+position = Vector2(6420, 235)
+script = ExtResource("3_block")
+size = Vector2(140, 12)
+style = 1
+
+[node name="Z5Cover" type="StaticBody2D" parent="World"]
+position = Vector2(6120, 278)
+script = ExtResource("24_cover")
+size = Vector2(32, 32)
+
+[node name="SecEP1" type="StaticBody2D" parent="World"]
+position = Vector2(6840, 235)
+script = ExtResource("3_block")
+size = Vector2(130, 12)
+style = 1
+
+[node name="Z6P1" type="StaticBody2D" parent="World"]
+position = Vector2(7380, 235)
+script = ExtResource("3_block")
+size = Vector2(140, 12)
+style = 1
+
+[node name="Z6P2" type="StaticBody2D" parent="World"]
+position = Vector2(7560, 160)
+script = ExtResource("3_block")
+size = Vector2(120, 12)
+style = 1
+
+[node name="Z6P3" type="StaticBody2D" parent="World"]
+position = Vector2(7740, 235)
+script = ExtResource("3_block")
+size = Vector2(120, 12)
+style = 1
+
+[node name="Z6Cover" type="StaticBody2D" parent="World"]
+position = Vector2(7300, 278)
+script = ExtResource("24_cover")
+size = Vector2(64, 32)
+
+[node name="SecFP1" type="StaticBody2D" parent="World"]
+position = Vector2(8040, 235)
+script = ExtResource("3_block")
+size = Vector2(140, 12)
+style = 1
+
+[node name="BossP1" type="StaticBody2D" parent="World"]
+position = Vector2(8460, 225)
+script = ExtResource("3_block")
+size = Vector2(120, 12)
+style = 1
+
+[node name="SkyW1" type="StaticBody2D" parent="World"]
+position = Vector2(3060, 200)
+script = ExtResource("3_block")
+size = Vector2(120, 12)
+style = 1
+
+[node name="SkyW2" type="StaticBody2D" parent="World"]
+position = Vector2(3560, 190)
+script = ExtResource("3_block")
+size = Vector2(110, 12)
+style = 1
+
+[node name="SkyW3" type="StaticBody2D" parent="World"]
+position = Vector2(4090, 165)
+script = ExtResource("3_block")
+size = Vector2(150, 12)
+style = 1
+
+[node name="SkyW4" type="StaticBody2D" parent="World"]
+position = Vector2(4300, 225)
+script = ExtResource("3_block")
+size = Vector2(110, 12)
+style = 1
+
+[node name="SkyW5" type="StaticBody2D" parent="World"]
+position = Vector2(5460, 190)
+script = ExtResource("3_block")
+size = Vector2(140, 12)
+style = 1
+
+[node name="SkyW6" type="StaticBody2D" parent="World"]
+position = Vector2(5640, 140)
+script = ExtResource("3_block")
+size = Vector2(110, 12)
+style = 1
+
+[node name="WarmDrum1" type="StaticBody2D" parent="World"]
+position = Vector2(700, 310)
+script = ExtResource("27_barrel")
+
+[node name="WarmDrum2" type="StaticBody2D" parent="World"]
+position = Vector2(730, 310)
+script = ExtResource("27_barrel")
+
+[node name="Z1Drum1" type="StaticBody2D" parent="World"]
+position = Vector2(1560, 310)
+script = ExtResource("27_barrel")
+
+[node name="Z1Drum2" type="StaticBody2D" parent="World"]
+position = Vector2(1592, 310)
+script = ExtResource("27_barrel")
+
+[node name="Z2Drum1" type="StaticBody2D" parent="World"]
+position = Vector2(2650, 310)
+script = ExtResource("27_barrel")
+
+[node name="Z2Drum2" type="StaticBody2D" parent="World"]
+position = Vector2(2682, 310)
+script = ExtResource("27_barrel")
+
+[node name="Z2Drum3" type="StaticBody2D" parent="World"]
+position = Vector2(2714, 310)
+script = ExtResource("27_barrel")
+
+[node name="Z5Server1" type="StaticBody2D" parent="World"]
+position = Vector2(6210, 310)
+script = ExtResource("27_barrel")
+style = 1
+
+[node name="Z5Server2" type="StaticBody2D" parent="World"]
+position = Vector2(6246, 310)
+script = ExtResource("27_barrel")
+style = 1
+
+[node name="Z5Server3" type="StaticBody2D" parent="World"]
+position = Vector2(6400, 310)
+script = ExtResource("27_barrel")
+style = 1
+
+[node name="Z6Server1" type="StaticBody2D" parent="World"]
+position = Vector2(7450, 310)
+script = ExtResource("27_barrel")
+style = 1
+
+[node name="Z6Server2" type="StaticBody2D" parent="World"]
+position = Vector2(7486, 310)
+script = ExtResource("27_barrel")
+style = 1
+
+[node name="Z6Server3" type="StaticBody2D" parent="World"]
+position = Vector2(7522, 310)
+script = ExtResource("27_barrel")
+style = 1
+
+[node name="Z6Server4" type="StaticBody2D" parent="World"]
+position = Vector2(7640, 310)
+script = ExtResource("27_barrel")
+style = 1
+
+[node name="PreServer1" type="StaticBody2D" parent="World"]
+position = Vector2(8230, 310)
+script = ExtResource("27_barrel")
+style = 1
+
+[node name="PreServer2" type="StaticBody2D" parent="World"]
+position = Vector2(8266, 310)
+script = ExtResource("27_barrel")
+style = 1
+
+[node name="Tower1" type="StaticBody2D" parent="World"]
+position = Vector2(940, 310)
+script = ExtResource("28_tower")
+
+[node name="Tower2" type="StaticBody2D" parent="World"]
+position = Vector2(1880, 310)
+script = ExtResource("28_tower")
+
+[node name="Tower3" type="StaticBody2D" parent="World"]
+position = Vector2(3520, 310)
+script = ExtResource("28_tower")
+
+[node name="Tower4" type="StaticBody2D" parent="World"]
+position = Vector2(6770, 310)
+script = ExtResource("28_tower")
+
+[node name="Supplies" type="Node2D" parent="."]
+
+[node name="WarmFor" type="StaticBody2D" parent="Supplies"]
+position = Vector2(420, 310)
+script = ExtResource("15_crate")
+reward = &"for"
+
+[node name="WarmCoffee" type="StaticBody2D" parent="Supplies"]
+position = Vector2(520, 310)
+script = ExtResource("15_crate")
+reward = &"coffee"
+
+[node name="SecANest" type="StaticBody2D" parent="Supplies"]
+position = Vector2(1980, 310)
+script = ExtResource("15_crate")
+reward = &"nest"
+
+[node name="SecARand" type="StaticBody2D" parent="Supplies"]
+position = Vector2(2190, 235)
+script = ExtResource("15_crate")
+reward = &"random"
+
+[node name="SecBBomb" type="StaticBody2D" parent="Supplies"]
+position = Vector2(3300, 310)
+script = ExtResource("15_crate")
+reward = &"bomb"
+
+[node name="SecBSnack" type="StaticBody2D" parent="Supplies"]
+position = Vector2(3390, 235)
+script = ExtResource("15_crate")
+reward = &"snack"
+
+[node name="SecCWhile" type="StaticBody2D" parent="Supplies"]
+position = Vector2(4330, 310)
+script = ExtResource("15_crate")
+reward = &"while"
+
+[node name="SecCRand" type="StaticBody2D" parent="Supplies"]
+position = Vector2(4760, 160)
+script = ExtResource("15_crate")
+reward = &"random"
+
+[node name="SecDBomb" type="StaticBody2D" parent="Supplies"]
+position = Vector2(5900, 310)
+script = ExtResource("15_crate")
+reward = &"bomb"
+
+[node name="SecDDuck" type="StaticBody2D" parent="Supplies"]
+position = Vector2(5720, 235)
+script = ExtResource("15_crate")
+reward = &"duck"
+
+[node name="SecEPto" type="StaticBody2D" parent="Supplies"]
+position = Vector2(6980, 310)
+script = ExtResource("15_crate")
+reward = &"pto"
+
+[node name="SecERand" type="StaticBody2D" parent="Supplies"]
+position = Vector2(6860, 235)
+script = ExtResource("15_crate")
+reward = &"random"
+
+[node name="PreNest" type="StaticBody2D" parent="Supplies"]
+position = Vector2(7900, 310)
+script = ExtResource("15_crate")
+reward = &"nest"
+
+[node name="PreBomb" type="StaticBody2D" parent="Supplies"]
+position = Vector2(8020, 310)
+script = ExtResource("15_crate")
+reward = &"bomb"
+
+[node name="PreRand" type="StaticBody2D" parent="Supplies"]
+position = Vector2(8100, 235)
+script = ExtResource("15_crate")
+reward = &"cpp"
+
+[node name="Pows" type="Node2D" parent="."]
+
+[node name="WarmPowHang" parent="Pows" instance=ExtResource("22_pow")]
+position = Vector2(800, 262)
+reward = &"random"
+hanging = true
+
+[node name="SecAPowEnergy" parent="Pows" instance=ExtResource("22_pow")]
+position = Vector2(2150, 310)
+reward = &"energy"
+
+[node name="SecBPowJava" parent="Pows" instance=ExtResource("22_pow")]
+position = Vector2(3420, 262)
+reward = &"java"
+hanging = true
+
+[node name="SecCPowPython" parent="Pows" instance=ExtResource("22_pow")]
+position = Vector2(4480, 310)
+reward = &"python"
+
+[node name="SecCPowPto" parent="Pows" instance=ExtResource("22_pow")]
+position = Vector2(4620, 310)
+reward = &"pto"
+
+[node name="SecDPowKotlin" parent="Pows" instance=ExtResource("22_pow")]
+position = Vector2(5700, 262)
+reward = &"kotlin"
+hanging = true
+
+[node name="SecEPowEnergy" parent="Pows" instance=ExtResource("22_pow")]
+position = Vector2(7120, 310)
+reward = &"energy"
+
+[node name="PrePowPto" parent="Pows" instance=ExtResource("22_pow")]
+position = Vector2(8180, 262)
+reward = &"pto"
+hanging = true
+
+[node name="PrePowSnack" parent="Pows" instance=ExtResource("22_pow")]
+position = Vector2(8330, 310)
+reward = &"revert"
+
+[node name="Scouts" type="Node2D" parent="."]
+
+[node name="Scout1" parent="Scouts" instance=ExtResource("19_bug")]
+position = Vector2(880, 310)
+
+[node name="Scout2" parent="Scouts" instance=ExtResource("19_bug")]
+position = Vector2(1960, 310)
+
+[node name="Scout3" parent="Scouts" instance=ExtResource("19_bug")]
+position = Vector2(3160, 310)
+
+[node name="Scout4" parent="Scouts" instance=ExtResource("19_bug")]
+position = Vector2(4300, 310)
+
+[node name="Scout5" parent="Scouts" instance=ExtResource("19_bug")]
+position = Vector2(5560, 310)
+
+[node name="Scout6" parent="Scouts" instance=ExtResource("19_bug")]
+position = Vector2(7880, 310)
+
+[node name="ScoutFog" parent="Scouts" instance=ExtResource("23_fog")]
+position = Vector2(6700, 310)
+
+[node name="ScoutPara1" parent="Scouts" instance=ExtResource("26_para")]
+position = Vector2(3250, 310)
+
+[node name="ScoutPara2" parent="Scouts" instance=ExtResource("26_para")]
+position = Vector2(5300, 310)
+
+[node name="ScoutTrooper" parent="Scouts" instance=ExtResource("25_trooper")]
+position = Vector2(4460, 310)
+
+[node name="Zone1" type="Node2D" parent="."]
+position = Vector2(1200, 0)
+script = ExtResource("14_zone")
+lock_center_x = 1520.0
+camera_path = NodePath("../Camera")
+
+[node name="Turret" parent="Zone1" instance=ExtResource("20_turret")]
+position = Vector2(270, 235)
+
+[node name="Bug1" parent="Zone1" instance=ExtResource("19_bug")]
+position = Vector2(420, 310)
+
+[node name="Bug2" parent="Zone1" instance=ExtResource("19_bug")]
+position = Vector2(520, 310)
+
+[node name="GroundTurret" parent="Zone1" instance=ExtResource("20_turret")]
+position = Vector2(590, 310)
+first_shot_delay = 2.0
+
+[node name="Bug3" parent="Zone1" instance=ExtResource("19_bug")]
+position = Vector2(610, 310)
+
+[node name="Zone2" type="Node2D" parent="."]
+position = Vector2(2400, 0)
+script = ExtResource("14_zone")
+lock_center_x = 2720.0
+camera_path = NodePath("../Camera")
+finale_boss_path = NodePath("ServerTank")
+
+[node name="GroundTurret" parent="Zone2" instance=ExtResource("20_turret")]
+position = Vector2(150, 310)
+
+[node name="PlatformTurret" parent="Zone2" instance=ExtResource("20_turret")]
+position = Vector2(390, 160)
+first_shot_delay = 1.8
+
+[node name="Bug1" parent="Zone2" instance=ExtResource("19_bug")]
+position = Vector2(320, 310)
+
+[node name="Bug2" parent="Zone2" instance=ExtResource("19_bug")]
+position = Vector2(430, 310)
+
+[node name="Bug3" parent="Zone2" instance=ExtResource("19_bug")]
+position = Vector2(520, 310)
+
+[node name="Bug4" parent="Zone2" instance=ExtResource("19_bug")]
+position = Vector2(600, 310)
+
+[node name="Bug5" parent="Zone2" instance=ExtResource("19_bug")]
+position = Vector2(630, 310)
+
+[node name="ServerTank" parent="Zone2" instance=ExtResource("29_boss_tank")]
+position = Vector2(560, 310)
+
+[node name="Zone3" type="Node2D" parent="."]
+position = Vector2(3600, 0)
+script = ExtResource("14_zone")
+lock_center_x = 3920.0
+camera_path = NodePath("../Camera")
+
+[node name="GroundTurretL" parent="Zone3" instance=ExtResource("20_turret")]
+position = Vector2(260, 310)
+
+[node name="GroundTurretR" parent="Zone3" instance=ExtResource("20_turret")]
+position = Vector2(590, 310)
+first_shot_delay = 1.8
+
+[node name="Bug1" parent="Zone3" instance=ExtResource("19_bug")]
+position = Vector2(300, 310)
+
+[node name="Bug2" parent="Zone3" instance=ExtResource("19_bug")]
+position = Vector2(400, 310)
+
+[node name="Bug3" parent="Zone3" instance=ExtResource("19_bug")]
+position = Vector2(500, 310)
+
+[node name="Bug4" parent="Zone3" instance=ExtResource("19_bug")]
+position = Vector2(560, 310)
+
+[node name="Trooper1" parent="Zone3" instance=ExtResource("25_trooper")]
+position = Vector2(430, 310)
+
+[node name="Trooper2" parent="Zone3" instance=ExtResource("25_trooper")]
+position = Vector2(600, 310)
+
+[node name="Para1" parent="Zone3" instance=ExtResource("26_para")]
+position = Vector2(180, 310)
+drop_delay = 0.8
+
+[node name="Para2" parent="Zone3" instance=ExtResource("26_para")]
+position = Vector2(330, 310)
+drop_delay = 1.8
+
+[node name="Para3" parent="Zone3" instance=ExtResource("26_para")]
+position = Vector2(470, 310)
+drop_delay = 2.8
+
+[node name="Para4" parent="Zone3" instance=ExtResource("26_para")]
+position = Vector2(250, 310)
+drop_delay = 4.0
+
+[node name="Fog" parent="Zone3" instance=ExtResource("23_fog")]
+position = Vector2(615, 310)
+
+[node name="Zone4" type="Node2D" parent="."]
+position = Vector2(4800, 0)
+script = ExtResource("14_zone")
+lock_center_x = 5120.0
+camera_path = NodePath("../Camera")
+finale_boss_path = NodePath("CloudCarrier")
+
+[node name="NestTurret1" parent="Zone4" instance=ExtResource("20_turret")]
+position = Vector2(220, 235)
+
+[node name="NestTurret2" parent="Zone4" instance=ExtResource("20_turret")]
+position = Vector2(360, 160)
+first_shot_delay = 1.6
+
+[node name="NestTurret3" parent="Zone4" instance=ExtResource("20_turret")]
+position = Vector2(530, 235)
+first_shot_delay = 2.2
+
+[node name="GroundTurretL" parent="Zone4" instance=ExtResource("20_turret")]
+position = Vector2(120, 310)
+first_shot_delay = 2.6
+
+[node name="GroundTurretR" parent="Zone4" instance=ExtResource("20_turret")]
+position = Vector2(600, 310)
+first_shot_delay = 1.4
+
+[node name="Bug1" parent="Zone4" instance=ExtResource("19_bug")]
+position = Vector2(330, 310)
+
+[node name="Bug2" parent="Zone4" instance=ExtResource("19_bug")]
+position = Vector2(430, 310)
+
+[node name="Trooper1" parent="Zone4" instance=ExtResource("25_trooper")]
+position = Vector2(480, 310)
+
+[node name="Para1" parent="Zone4" instance=ExtResource("26_para")]
+position = Vector2(160, 310)
+drop_delay = 1.0
+
+[node name="Para2" parent="Zone4" instance=ExtResource("26_para")]
+position = Vector2(300, 310)
+drop_delay = 2.2
+
+[node name="Para3" parent="Zone4" instance=ExtResource("26_para")]
+position = Vector2(440, 310)
+drop_delay = 3.4
+
+[node name="Para4" parent="Zone4" instance=ExtResource("26_para")]
+position = Vector2(560, 310)
+drop_delay = 4.4
+
+[node name="CloudCarrier" parent="Zone4" instance=ExtResource("30_boss_carrier")]
+position = Vector2(520, 100)
+
+[node name="Zone5" type="Node2D" parent="."]
+position = Vector2(6000, 0)
+script = ExtResource("14_zone")
+lock_center_x = 6320.0
+camera_path = NodePath("../Camera")
+
+[node name="PlatformTurretL" parent="Zone5" instance=ExtResource("20_turret")]
+position = Vector2(270, 235)
+
+[node name="PlatformTurretR" parent="Zone5" instance=ExtResource("20_turret")]
+position = Vector2(490, 235)
+first_shot_delay = 1.6
+
+[node name="GroundTurret" parent="Zone5" instance=ExtResource("20_turret")]
+position = Vector2(610, 310)
+first_shot_delay = 2.0
+
+[node name="Bug1" parent="Zone5" instance=ExtResource("19_bug")]
+position = Vector2(280, 310)
+
+[node name="Bug2" parent="Zone5" instance=ExtResource("19_bug")]
+position = Vector2(350, 310)
+
+[node name="Bug3" parent="Zone5" instance=ExtResource("19_bug")]
+position = Vector2(430, 310)
+
+[node name="Bug4" parent="Zone5" instance=ExtResource("19_bug")]
+position = Vector2(520, 310)
+
+[node name="Bug5" parent="Zone5" instance=ExtResource("19_bug")]
+position = Vector2(580, 310)
+
+[node name="Bug6" parent="Zone5" instance=ExtResource("19_bug")]
+position = Vector2(620, 310)
+
+[node name="Trooper1" parent="Zone5" instance=ExtResource("25_trooper")]
+position = Vector2(460, 310)
+
+[node name="Para1" parent="Zone5" instance=ExtResource("26_para")]
+position = Vector2(220, 310)
+drop_delay = 1.2
+
+[node name="Para2" parent="Zone5" instance=ExtResource("26_para")]
+position = Vector2(380, 310)
+drop_delay = 2.6
+
+[node name="Fog" parent="Zone5" instance=ExtResource("23_fog")]
+position = Vector2(585, 310)
+
+[node name="Zone6" type="Node2D" parent="."]
+position = Vector2(7200, 0)
+script = ExtResource("14_zone")
+lock_center_x = 7520.0
+camera_path = NodePath("../Camera")
+
+[node name="PlatformTurret1" parent="Zone6" instance=ExtResource("20_turret")]
+position = Vector2(450, 235)
+
+[node name="PlatformTurret2" parent="Zone6" instance=ExtResource("20_turret")]
+position = Vector2(620, 160)
+first_shot_delay = 1.7
+
+[node name="PlatformTurret3" parent="Zone6" instance=ExtResource("20_turret")]
+position = Vector2(540, 235)
+first_shot_delay = 2.4
+
+[node name="GroundTurret" parent="Zone6" instance=ExtResource("20_turret")]
+position = Vector2(200, 310)
+first_shot_delay = 2.0
+
+[node name="Bug1" parent="Zone6" instance=ExtResource("19_bug")]
+position = Vector2(300, 310)
+
+[node name="Bug2" parent="Zone6" instance=ExtResource("19_bug")]
+position = Vector2(360, 310)
+
+[node name="Bug3" parent="Zone6" instance=ExtResource("19_bug")]
+position = Vector2(420, 310)
+
+[node name="Bug4" parent="Zone6" instance=ExtResource("19_bug")]
+position = Vector2(480, 310)
+
+[node name="Bug5" parent="Zone6" instance=ExtResource("19_bug")]
+position = Vector2(540, 310)
+
+[node name="Bug6" parent="Zone6" instance=ExtResource("19_bug")]
+position = Vector2(590, 310)
+
+[node name="Bug7" parent="Zone6" instance=ExtResource("19_bug")]
+position = Vector2(630, 310)
+
+[node name="Trooper1" parent="Zone6" instance=ExtResource("25_trooper")]
+position = Vector2(380, 310)
+
+[node name="Trooper2" parent="Zone6" instance=ExtResource("25_trooper")]
+position = Vector2(560, 310)
+
+[node name="Para1" parent="Zone6" instance=ExtResource("26_para")]
+position = Vector2(160, 310)
+drop_delay = 1.0
+
+[node name="Para2" parent="Zone6" instance=ExtResource("26_para")]
+position = Vector2(300, 310)
+drop_delay = 2.0
+
+[node name="Para3" parent="Zone6" instance=ExtResource("26_para")]
+position = Vector2(450, 310)
+drop_delay = 3.2
+
+[node name="Fog" parent="Zone6" instance=ExtResource("23_fog")]
+position = Vector2(610, 310)
+
+[node name="BossZone" type="Node2D" parent="."]
+position = Vector2(8400, 0)
+script = ExtResource("14_zone")
+lock_center_x = 8720.0
+camera_path = NodePath("../Camera")
+boss_fight = true
+
+[node name="Boss" parent="BossZone" instance=ExtResource("21_boss")]
+position = Vector2(460, 310)
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+position = Vector2(90, 310)
+
+[node name="Camera" type="Camera2D" parent="."]
+script = ExtResource("13_cam")
+target_path = NodePath("../Player")
+level_right = 9120.0
+
+[node name="Projectiles" type="Node2D" parent="." groups=["projectile_container"]]
+
+[node name="HUD" parent="." instance=ExtResource("7_hud")]
