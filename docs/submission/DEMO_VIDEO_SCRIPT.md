@@ -15,12 +15,12 @@ Total runtime: **2:30 maximum (150 seconds)**. Gameplay occupies **0:00–1:30 (
 | 1:18–1:30 | Legacy Mainframe Mech destructible parts, **OVERHEAT PHASE 2** red core, `DUCK!`/`JUMP!` laser dodge, slow-motion explosion & `BOSS DOWN` score. | "Break the mainframe. Survive overheat. Endless missions await." |
 | 1:30–1:44 | JetBrains Rider open on `scenes/ui/hud.gd`, `scripts/world/arcade_demo.gd`, and `scripts/player/agent_gear.gd`. | "Built in Godot 4.7.2 with JetBrains Rider and Junie." |
 | 1:44–1:58 | Show `.junie/plans/skyline-blitz-core-upgrades.md` and real Git milestone commits (`v1.0 → v1.0.1 → v1.1 → v1.2`). | "Staged specs turned into verifiable milestones with full history." |
-| 1:58–2:14 | Terminal running `./tools/run_tests.sh` showing **Phases 1–14: 957 passed checks, 0 failures**. | "Fourteen headless suites verify every mechanic and leaderboard isolation." |
+| 1:58–2:14 | Terminal running `./tools/run_tests.sh` showing **Phases 1–14: 957 passed checks, 0 failures**. | "Fourteen suites check combat, progression, and leaderboard isolation." |
 | 2:14–2:24 | Real Chrome WebGL 2 single-threaded build running from extracted `dist/skyline-blitz-web-v1.2.zip` + `smoke_test.mjs` JSON (`bombs 10→9`, `audio running`). | "Single-threaded Web export verified live in Chrome with zero exceptions." |
 | 2:24–2:30 | Return to v1.2 Main Menu with CRT toggle flash; end card. | "Skyline Blitz v1.2. Fuel the jet." |
 
 ## Available Raw Clips & Captures
 
-- Real Web 1280×720 clips: `docs/demo_clips/v12_web_coop_combat.webm` (2P CO-OP combat, BREAK bomb, CRT toggle), `docs/demo_clips/v12_web_arcade_demo.webm` (labeled `ARCADE DEMO` on-screen).
+- Silent Web 1280×720 clips. Record the co-op drop separately and add audio in the edit. Available footage includes `docs/demo_clips/v12_web_coop_combat.webm` (7.36 s of 2P CO-OP combat, BREAK bomb, CRT toggle), `docs/demo_clips/v12_web_arcade_demo.webm` (labeled `ARCADE DEMO` on-screen).
 - Real screenshots: `docs/screenshots/v12_*.png` (12 native 640×360 captures + 5 live Chrome 1280×720 captures).
 - Full test & browser verification numbers live in `docs/submission/VERIFICATION_REPORT_v1.2.md`.
