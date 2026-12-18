@@ -3,7 +3,7 @@
 # usage: tools/run_tests.sh            (all phases)
 #        tools/run_tests.sh 2 5        (only phases 2 and 5)
 cd "$(dirname "$0")/.."
-if (( $# )); then phases=("$@"); else phases=(1 2 3 4 5 6 7 8 9 10 11 12); fi
+if (( $# )); then phases=("$@"); else phases=(1 2 3 4 5 6 7 8 9 10 11 12 13); fi
 fail=0
 for n in $phases; do
   mkdir -p .scratch; log=".scratch/test_phase$n.log"

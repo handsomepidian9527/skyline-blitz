@@ -289,13 +289,15 @@ func _start_overheat() -> void:
 	state = State.OVERHEAT_TRANSITION
 	_t = overheat_transition_time
 	anim.play(&"overheat_idle")
+	AudioManager.play_sfx(&"warning", 0.0, 2.0)
 	AudioManager.play_sfx(&"boss_roar")
+	AudioManager.play_bgm(&"boss", 0.2, false)
 	Explosion.spawn_fx(HitSpark.fx_parent(self), global_position + Vector2(28.0, -128.0), 1.1, 0.2)
 	Explosion.spawn_fx(HitSpark.fx_parent(self), global_position + Vector2(-18.0, -112.0), 0.75, 0.12)
 	FloatingText.spawn(HitSpark.fx_parent(self), get_aim_point() + Vector2(0, -42), "CORE OVERHEAT!", PixelFont.Style.RED)
 	var hud := get_tree().get_first_node_in_group(&"hud")
 	if hud and hud.has_method("show_banner"):
-		hud.show_banner("OVERHEAT PHASE 2", 2.0, PixelFont.Style.RED)
+		hud.show_banner("OVERHEAT PHASE 2", 1.8, PixelFont.Style.RED)
 
 
 func start_laser_round() -> void:
@@ -377,7 +379,9 @@ func die() -> void:
 	missile_pod.disable_for_boss_death()
 	floppy_cannon.disable_for_boss_death()
 	anim.play(&"idle")
-	Game.report_kill(points, global_position)
+	var awarded := Game.report_kill(points, global_position)
+	Game.hitstop(4)
+	FloatingText.spawn(HitSpark.fx_parent(self), get_aim_point() + Vector2(-36, -54), "BOSS DOWN +%d" % awarded, PixelFont.Style.GOLD)
 	AudioManager.play_sfx(&"boss_death")
 	for b in _bugs:
 		if is_instance_valid(b) and b.has_method("die"):

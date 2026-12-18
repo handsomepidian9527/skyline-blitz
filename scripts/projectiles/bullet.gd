@@ -20,6 +20,7 @@ var direction := Vector2.RIGHT
 var travelled := 0.0
 var _age := 0.0
 var _hit_ids: Dictionary = {}
+var _last_pierce_pos := Vector2.INF
 
 
 func setup(dir: Vector2, spd: float, dmg: int) -> void:
@@ -75,6 +76,10 @@ func _on_hit(target: Node) -> void:
 		target.take_damage(damage, global_position)
 		HitSpark.spawn(get_parent(), global_position, spark_tint)
 		if pierce:
+			var hit_pos := (target as Node2D).global_position if target is Node2D else global_position
+			if _last_pierce_pos != Vector2.INF and get_parent():
+				PierceArc.spawn(get_parent(), _last_pierce_pos, hit_pos)
+			_last_pierce_pos = hit_pos
 			return
 		_on_impact(target)
 	elif target is CollisionObject2D and (target as CollisionObject2D).collision_layer & Layers.WORLD:

@@ -26,6 +26,7 @@ const MISSION_HEAL := 2
 const COMBO_WINDOW := 3.5
 ## [minimum chain length, kill-score multiplier], highest tier first.
 const COMBO_TIERS := [[20, 3.0], [10, 2.0], [5, 1.5], [2, 1.2]]
+const COMBO_MILESTONES := {10: "GOOD!", 20: "EXCELLENT!", 30: "GODLIKE!"}
 
 enum Mode { SOLO, COOP }
 
@@ -45,6 +46,8 @@ signal enemy_killed(points: int, at: Vector2)
 signal mission_complete
 ## HIT COMBO chain changed (count 0 = chain broken).
 signal combo_changed(count: int, multiplier: float)
+## Fired once per chain when crossing 10 (GOOD!), 20 (EXCELLENT!), or 30 (GODLIKE!).
+signal combo_milestone(count: int, text: String)
 
 var score := 0
 var score_multiplier := 1:
@@ -67,6 +70,7 @@ var p2_character: StringName = &"cloud"
 ## Current HIT COMBO chain (kills in a row, each within COMBO_WINDOW of the last).
 var combo := 0
 var _combo_left := 0.0
+var _combo_milestones_hit: Dictionary = {}
 ## Unscaled seconds since the run started (boss slow-mo still counts real time).
 var run_time := 0.0
 var running := false
@@ -234,6 +238,16 @@ func register_kill() -> int:
 	combo_changed.emit(combo, combo_multiplier())
 	if combo in [5, 10, 15]:
 		ScreenFx.combo_flash()
+	if COMBO_MILESTONES.has(combo) and not _combo_milestones_hit.has(combo):
+		_combo_milestones_hit[combo] = true
+		var label: String = COMBO_MILESTONES[combo]
+		combo_milestone.emit(combo, label)
+		var sfx: StringName = &"good" if combo == 10 else (&"combo_rise" if combo == 20 else &"overdrive")
+		AudioManager.play_sfx(sfx, 0.0, 2.0)
+		var hud := get_tree().get_first_node_in_group(&"hud")
+		if hud and hud.has_method("show_callout"):
+			var st := PixelFont.Style.CYAN if combo == 10 else (PixelFont.Style.GOLD if combo == 20 else PixelFont.Style.RED)
+			hud.show_callout(label, st, false)
 	return combo
 
 
@@ -251,6 +265,7 @@ func combo_time_ratio() -> float:
 
 
 func break_combo() -> void:
+	_combo_milestones_hit.clear()
 	if combo == 0:
 		return
 	combo = 0

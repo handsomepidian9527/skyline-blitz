@@ -5,7 +5,7 @@ extends Sprite2D
 const LIFE := 0.22
 
 
-static func spawn_from(sprite: AnimatedSprite2D, tint: Color) -> void:
+static func spawn_from(sprite: AnimatedSprite2D, tint: Color) -> Afterimage:
 	var a := Afterimage.new()
 	a.texture = sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
 	a.flip_h = sprite.flip_h
@@ -13,6 +13,7 @@ static func spawn_from(sprite: AnimatedSprite2D, tint: Color) -> void:
 	a.z_index = sprite.z_index - 1
 	HitSpark.fx_parent(sprite).add_child(a)
 	a.global_position = sprite.global_position
+	return a
 
 
 func _process(delta: float) -> void:

@@ -51,11 +51,12 @@ func _ready() -> void:
 		spr.position = Vector2(x + CARD_W * 0.5, CARD_Y + 74)
 		spr.play(&"idle")
 		_ui.add_child(spr)
+		AgentGear.attach(spr, id)
 		_previews.append(spr)
 		UiKit.label(_ui, c["name"], PixelFont.Style.GOLD, 1, Vector2(x, CARD_Y + 136), PixelLabel.Align.CENTER, CARD_W)
 		UiKit.label(_ui, c["role"], PixelFont.Style.CYAN, 1, Vector2(x, CARD_Y + 148), PixelLabel.Align.CENTER, CARD_W)
 		for r in 4:
-			UiKit.label(_ui, ["LIFE", "SPEED", "BOMB", "AI"][r], PixelFont.Style.SILVER, 1, Vector2(x + 12, CARD_Y + 166 + r * 13))
+			UiKit.label(_ui, ["LIFE", "SPEED", "BOMB", "CHARGE"][r], PixelFont.Style.SILVER, 1, Vector2(x + 10, CARD_Y + 166 + r * 13))
 		UiKit.label(_ui, c["tagline"], PixelFont.Style.SILVER, 1, Vector2(x - 6, CARD_Y + 218), PixelLabel.Align.CENTER, CARD_W + 12)
 	var prompt := "P1 A/D + SPACE/J   P2 ARROWS + ENTER" if Game.mode == Game.Mode.COOP else "A/D SELECT   SPACE / ENTER  GO!   ESC BACK"
 	_prompt = UiKit.centered(_ui, prompt, PixelFont.Style.SILVER, 1, 342)
@@ -241,6 +242,11 @@ func _draw_cards() -> void:
 				for s in STAT_MAX["life"]:
 					UiKit.slant_bar(_panel, Rect2(bar.position.x + s * (sw + 3.0), bar.position.y, sw, bar.size.y),
 						1.0 if s < n else 0.0, UiKit.NEON_GREEN, 0, 2.0)
+			elif k == 3:
+				var rate_bar := Rect2(bar.position.x + 2.0, bar.position.y, 76.0, bar.size.y)
+				var col: Color = UiKit.NEON_CYAN if on else Color("8a94ac")
+				UiKit.slant_bar(_panel, rate_bar, stats[k], col, 0, 2.0)
+				_panel.draw_texture(UiKit.text_tex(String(c.get("ai_rate_label", "1.0X")), PixelFont.Style.GOLD if on else PixelFont.Style.SILVER), Vector2(rate_bar.end.x + 6.0, bar.position.y - 2.0))
 			else:
 				var col: Color = c["accent"] if on else Color("8a94ac")
 				UiKit.slant_bar(_panel, bar, stats[k], col, 0, 2.0)

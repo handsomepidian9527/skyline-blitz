@@ -190,6 +190,7 @@ func _ready() -> void:
 	weapons.ammo_changed.connect(func(a: int) -> void: ammo_changed.emit(a))
 	weapons.fired.connect(_on_fired)
 	_apply_character(Game.p2_character if player_index == 1 else Game.character_id)
+	AgentGear.attach(sprite, character_id, self)
 	health = max_health
 	grenades = start_grenades
 	_apply_carry()
@@ -593,6 +594,11 @@ func _collect_revert(parent: Node, at: Vector2) -> void:
 	if cleared > 0:
 		FloatingText.spawn(parent, at + Vector2(-12, 14), "REWIND %d" % cleared, PixelFont.Style.GOLD)
 	ScreenFx.rewind_flash()
+	for i in 4:
+		var ghost := Afterimage.spawn_from(sprite, Color(0.32, 0.92, 1.0, 0.72 - i * 0.14))
+		if ghost:
+			ghost.global_position += Vector2(-facing * (i + 1) * 14.0, -i * 2.0)
+			ghost.add_to_group(&"rewind_afterimage")
 	AudioManager.play_sfx(&"gc_clear")
 	AudioManager.play_voice(&"vo_revert")
 	if Game.mode != Game.Mode.COOP:
