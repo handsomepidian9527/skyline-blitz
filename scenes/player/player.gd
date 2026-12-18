@@ -1143,6 +1143,25 @@ func infect(_source := Vector2.INF) -> bool:
 	return true
 
 
+func cure_zombie() -> void:
+	if not is_zombie:
+		return
+	is_zombie = false
+	zombie_hp = 0
+	_zombie_t = 0.0
+	if is_instance_valid(_vomit):
+		_vomit.stop()
+		_vomit = null
+	var mat := sprite.material as ShaderMaterial
+	if mat:
+		mat.set_shader_parameter(&"zombie", false)
+		mat.set_shader_parameter(&"zombie_pulse", 0.0)
+	health = max_health
+	zombie_changed.emit(0, ZOMBIE_MAX_HP)
+	health_changed.emit(health, max_health)
+	sprite.play(&"idle")
+
+
 func become_zombie(reason: String) -> void:
 	is_zombie = true
 	zombie_hp = ZOMBIE_MAX_HP

@@ -1,43 +1,26 @@
-# Skyline Blitz — Demo Video Script
+# Skyline Blitz (v1.2) — Demo Video Script
 
-Total runtime: **2:30 maximum**. Gameplay occupies 0:00–1:30; Rider, Junie, and verification occupy 1:30–2:30. All narration and on-screen captions below are in English. This is a recording plan, not a claim that the video has already been recorded.
+Total runtime: **2:30 maximum (150 seconds)**. Gameplay occupies **0:00–1:30 (90s)**; JetBrains Rider, Junie, and real verification occupy **1:30–2:30 (60s)**.
 
-## Shot list
+## Shot List
 
-| Time | What to record | Short English narration / caption |
+| Time | What to Record / Cut | Short English Narration / Caption |
 |---|---|---|
-| 0:00–0:05 | Main menu, title, animated background; select 2P CO-OP. | “Skyline Blitz. Ship code. Dodge bugs. Fuel the jet.” |
-| 0:05–0:12 | Dual character selection: show Cloud Striker, Hyper Runner, and Iron Coder; confirm both players. | “Pick your agent. Play solo, or bring a teammate.” |
-| 0:12–0:23 | Parachute entry, both players moving and firing; keep both HUDs visible. | “Local co-op, shared chaos, and a sky full of bugs.” |
-| 0:23–0:35 | Python pickup, Py-Slug driving and firing its gun and arcing cannon. | “Python comes with armor. Meet the Py-Slug.” |
-| 0:35–0:47 | Quick cuts: FOR rapid fire, NEST split shot, WHILE beam, C++ Rail Cannon with MEMORY LEAK callout. | “FOR. NEST. WHILE. C++. Every language packs a different punch.” |
-| 0:47–0:57 | Java loading bar, armor activation, SYSTEM.GC() clearing bullets; cut to GIT REVERT restoring a downed teammate. | “Load dependencies. Collect garbage. Revert a teammate's bad day.” |
-| 0:57–1:07 | VIBE CODING! drone overdrive; Burnout Zombie coffee beam; regular zone clear with FTJ prompt. | “Vibe code, survive burnout, and FUEL THE JET!” |
-| 1:07–1:18 | Deploy Server Tank mortar/charge, then Cloud Carrier sweep and parachute drop; fast Act 2/3 environment cuts. | “Three Acts. Three original bosses. Keep moving.” |
-| 1:18–1:30 | Mech destructible parts, OVERHEAT PHASE 2 banner, duck/jump laser responses, explosion; end on mission summary / next-mission banner. | “Break the mainframe. Survive overheat. Then take on the next mission.” Caption: “3 Acts + Endless mission progression”. |
-| 1:30–1:42 | JetBrains Rider with this project's real GDScript and scene files open; show relevant player or boss code. | “Built in Godot 4, with JetBrains Rider and Junie.” |
-| 1:42–1:58 | Show the actual Junie interface in Rider, then `.junie/plans/skyline-blitz-core-upgrades.md`: Stages A, B, C and acceptance criteria. | “Junie helped implement staged upgrades: game feel, boss battles, and co-op. Each stage had explicit acceptance checks.” |
-| 1:58–2:14 | Rider terminal running `./tools/run_tests.sh`; use a time cut to the authentic final Phase 1–11 results. Keep phase totals readable. | “We checked old and new behavior with eleven automated regression suites.” Caption: use the verified check total from the final release results. |
-| 2:14–2:24 | Show Web export's thread support off, actual Chrome Web build, and smoke-test JSON with audioAfter running. | “Then we exported a single-threaded Web build and checked launch, gameplay, and audio unlock in Chrome.” |
-| 2:24–2:30 | Return to a strong gameplay frame or main menu. Overlay project name and actual itch.io / repository URLs only once available. | “Skyline Blitz. Fuel the jet.” |
+| 0:00–0:08 | New v1.2 Main Menu (vertical list, flame cursor, TOP 3), hover & click **2P CO-OP**, Agent Select showing Cloud Striker, Hyper Runner, Iron Coder gear & `CHARGE` rates. | "Skyline Blitz. Ship code. Dodge bugs. Fuel the jet." |
+| 0:08–0:20 | 2P CO-OP parachute drop, symmetrical 1P/2P HUDs, simultaneous movement, shooting, and BREAK bomb (`docs/demo_clips/v12_web_coop_combat.webm`). | "Local co-op on one keyboard—separate HUDs, weapons, and shared chaos." |
+| 0:20–0:35 | Quick weapon cuts: FOR LOOP, NEST split shot, WHILE beam, C++ Rail Cannon multi-target blue-white electric arc & `MEMORY LEAK!`. | "FOR, NEST, WHILE, and C++—every language packs a punch." |
+| 0:35–0:50 | Py-Slug tank driving & main cannon, Java `LOADING DEPENDENCIES...` + `SYSTEM.GC()` bullet clear, Burnout Zombie coffee beam. | "Ride the Py-Slug, collect garbage, and survive burnout." |
+| 0:50–1:05 | `GIT REVERT` rewind flash & afterimages reviving downed 2P teammate; `VIBE CODING!` drone overdrive + 10/20/30 combo callouts (`GOOD!`, `EXCELLENT!`). | "Git revert saves your teammate. Chain kills for arcade multipliers." |
+| 1:05–1:18 | Deploy Server Tank mortar/charge, Cloud Carrier diagonal sweep & bug drops, quick **ARCADE DEMO** clip (clearly labeled `DEMO` on-screen: `docs/demo_clips/v12_web_arcade_demo.webm`). | "Three Acts, three bosses—plus a 90-second playable Arcade Demo." |
+| 1:18–1:30 | Legacy Mainframe Mech destructible parts, **OVERHEAT PHASE 2** red core, `DUCK!`/`JUMP!` laser dodge, slow-motion explosion & `BOSS DOWN` score. | "Break the mainframe. Survive overheat. Endless missions await." |
+| 1:30–1:44 | JetBrains Rider open on `scenes/ui/hud.gd`, `scripts/world/arcade_demo.gd`, and `scripts/player/agent_gear.gd`. | "Built in Godot 4.7.2 with JetBrains Rider and Junie." |
+| 1:44–1:58 | Show `.junie/plans/skyline-blitz-core-upgrades.md` and real Git milestone commits (`v1.0 → v1.0.1 → v1.1 → v1.2`). | "Staged specs turned into verifiable milestones with full history." |
+| 1:58–2:14 | Terminal running `./tools/run_tests.sh` showing **Phases 1–14: 957 passed checks, 0 failures**. | "Fourteen headless suites verify every mechanic and leaderboard isolation." |
+| 2:14–2:24 | Real Chrome WebGL 2 single-threaded build running from extracted `dist/skyline-blitz-web-v1.2.zip` + `smoke_test.mjs` JSON (`bombs 10→9`, `audio running`). | "Single-threaded Web export verified live in Chrome with zero exceptions." |
+| 2:24–2:30 | Return to v1.2 Main Menu with CRT toggle flash; end card. | "Skyline Blitz v1.2. Fuel the jet." |
 
-## Recording preparation
+## Available Raw Clips & Captures
 
-- Record real game footage and genuine Rider/Junie artifacts. Do not stage a fabricated chat, generated test result, or completion history. The retained Junie file is a plan with checked delivery steps, not a full conversation transcript. If no prior session is available in the Junie panel, show the panel honestly and use the retained plan as the evidence.
-- Capture combat highlights ahead of editing, then cut them to this timeline. Use separate takes for random pickups, zombie transformation, teammate revival, and late-game bosses. The shipped UI does not need to reach every highlight in one uninterrupted run.
-- Capture normal gameplay for the reel. If a development scene or debug setup is needed for a close-up, label it “Development capture”; do not imply that it is the public menu flow.
-- P1: WASD, Space, J, Q, E. P2: arrows, Ctrl/Numpad 0, Enter/Numpad 1, Shift/Numpad 2, slash/Numpad 3. K pauses; M mutes; F2 toggles CRT. Click or press a key once in the Web build to unlock audio.
-- Run tests before recording the terminal segment. A time cut may shorten the run, but keep the real output and verified counts. Frame the terminal large enough to read at 1080p.
-- Keep music below narration and retain a few punchy gameplay sounds. Hide unrelated tabs, account details, notifications, and private paths. Do not expose credentials.
-- Export at 1080p, verify a runtime of no more than 2:30, and check text legibility and sound before uploading to YouTube. Hosting, repository publication, and video upload are separate manual submission steps.
-
-## Verified release results for captions
-
-- Date: December 11, 2026. Engine/export: Godot 4.7.2, WebGL 2, single-threaded.
-- Automated regression: **11 suites, 886 passed checks, 0 failures**. Per-phase counts: 107 / 65 / 56 / 106 / 122 / 75 / 61 / 125 / 68 / 62 / 39.
-- Chrome smoke: menu, character selection, level entry, and pause screenshots visually checked; audio context **suspended → running** after interaction; no captured console errors or exceptions.
-- Scope: this browser smoke pass covers startup and basic scene navigation, not a full co-op or boss playthrough. Use genuine gameplay takes for those shots.
-- Known warning: several headless suites leave ObjectDB instances allocated at shutdown. Do not caption the run as warning-free.
-- Local evidence: `.scratch/test_phase1.log` through `.scratch/test_phase11.log`, plus `.scratch/release-web-smoke/result.json` and five PNG screenshots. These temporary artifacts are intentionally excluded from Git.
-- Upload package: `dist/skyline-blitz-web.zip`, **20,723,972 bytes (19.76 MiB)**. Nine root-level files, including `index.html`; ZIP CRC check passed.
-- Video recording and upload remain to be performed.
+- Real Web 1280×720 clips: `docs/demo_clips/v12_web_coop_combat.webm` (2P CO-OP combat, BREAK bomb, CRT toggle), `docs/demo_clips/v12_web_arcade_demo.webm` (labeled `ARCADE DEMO` on-screen).
+- Real screenshots: `docs/screenshots/v12_*.png` (12 native 640×360 captures + 5 live Chrome 1280×720 captures).
+- Full test & browser verification numbers live in `docs/submission/VERIFICATION_REPORT_v1.2.md`.

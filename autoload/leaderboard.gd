@@ -68,12 +68,14 @@ func save_board() -> bool:
 
 
 func qualifies(score: int) -> bool:
+	if Game.demo_mode:
+		return false
 	return score > 0 and (entries.size() < MAX_ENTRIES or score > int(entries[-1]["score"]))
 
 
 ## Inserts and saves. Returns the 0-based position, or -1 if it didn't make the board.
 func add_entry(name: String, score: int, time := 0.0, agent := "cloud") -> int:
-	if not qualifies(score):
+	if Game.demo_mode or not qualifies(score):
 		return -1
 	var e := _entry(name, score, time, agent, Time.get_date_string_from_system())
 	var pos := entries.size()

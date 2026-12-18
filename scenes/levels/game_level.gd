@@ -247,7 +247,7 @@ func _check_coop_game_over() -> void:
 
 
 func _start_game_over() -> void:
-	if ending:
+	if ending or Game.demo_mode:
 		return
 	ending = true
 	pause_menu.enabled = false
@@ -271,7 +271,7 @@ func _on_combat_zone_cleared() -> void:
 
 ## Boss destroyed: bonus tally, then straight into the next mission.
 func _on_mission_complete() -> void:
-	if ending or (Game.mode == Game.Mode.SOLO and player.is_dead):
+	if ending or Game.demo_mode or (Game.mode == Game.Mode.SOLO and player.is_dead):
 		return
 	ending = true
 	pause_menu.enabled = false

@@ -7,6 +7,7 @@ extends Node
 const SCENE_MENU := "res://scenes/ui/main_menu.tscn"
 const SCENE_CHAR_SELECT := "res://scenes/ui/char_select.tscn"
 const SCENE_LEVEL := "res://scenes/levels/game_level.tscn"
+const SCENE_DEMO := "res://scenes/levels/arcade_demo.tscn"
 const SCENE_GAME_OVER := "res://scenes/ui/game_over.tscn"
 
 const CLEAR_BONUS := 3000
@@ -88,6 +89,8 @@ var last_result: Dictionary = {}
 ## Set by the agent select screen: the next level load opens with the parachute drop-in.
 ## The level reads and clears it; levels instantiated directly never see it.
 var intro_drop := false
+var demo_mode := false
+var demo_attract := false
 ## Tests set this to capture scene changes instead of performing them.
 var route_hook := Callable()
 ## True while the player's knife is dealing damage: kills made then pay 3x AI energy.
@@ -189,7 +192,8 @@ func get_debug_snapshot() -> Dictionary:
 		"paused": get_tree().paused,
 		"timeScale": Engine.time_scale,
 		"introActive": intro_active,
-		"demoActive": demo_active,
+		"demoActive": demo_active or demo_mode,
+		"demoAttract": demo_attract,
 		"audioUnlocked": AudioManager.audio_unlocked,
 		"controlsEnabled": p1 != null and p1.controls_enabled and not intro_active,
 		"bombs": p1.grenades if p1 else -1,
@@ -318,7 +322,27 @@ func reset() -> void:
 	carry = {}
 	carry_p2 = {}
 	intro_drop = false
+	demo_mode = false
+	demo_attract = false
 	break_combo()
+
+
+func start_demo(attract := false) -> void:
+	reset()
+	demo_mode = true
+	demo_attract = attract
+	character_id = &"cloud"
+	p2_character = &"hyper"
+	intro_drop = true
+	goto(SCENE_DEMO)
+
+
+func exit_demo() -> void:
+	for act: StringName in [&"move_left", &"move_right", &"move_up", &"move_down", &"jump", &"shoot", &"grenade", &"overdrive"]:
+		if InputMap.has_action(act) and Input.is_action_pressed(act):
+			Input.action_release(act)
+	reset()
+	goto(SCENE_MENU)
 
 
 # --- Run / missions -----------------------------------------------------------------
@@ -327,7 +351,11 @@ func start_run() -> void:
 	var selected_mode := mode
 	var selected_character := character_id
 	var selected_p2_character := p2_character
+	var was_demo := demo_mode
+	var was_attract := demo_attract
 	reset()
+	demo_mode = was_demo
+	demo_attract = was_attract
 	character_id = selected_character
 	p2_character = selected_p2_character
 	set_mode(selected_mode)

@@ -44,8 +44,8 @@ func _draw() -> void:
 	var run_bob := 0.0
 	if anim_name == &"run" or anim_name == &"run_shoot":
 		run_bob = -1.0 if source_sprite.frame % 2 == 1 else 0.0
-	var head_y := (-16.0 if crouch else -30.0) + run_bob + (-1.0 if aim_up else 0.0)
-	var torso_y := (-4.0 if crouch else -16.0) + run_bob
+	var head_y := (-4.0 if crouch else -16.0) + run_bob + (-1.0 if aim_up else 0.0)
+	var torso_y := (12.0 if crouch else 1.0) + run_bob
 	match character_id:
 		&"cloud":
 			_draw_cloud_gear(dir, head_y, torso_y)

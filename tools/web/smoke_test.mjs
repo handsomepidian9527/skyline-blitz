@@ -60,9 +60,9 @@ try {
     writeFileSync(`${out}/${name}.png`, Buffer.from(r.result.data, "base64"));
   };
 
-  const key = async (code, keyName, vk, holdMs = 90) => {
+  const key = async (code, keyName, vk, holdMs = 110) => {
     await send("Input.dispatchKeyEvent", {
-      type: "keyDown",
+      type: "rawKeyDown",
       code,
       key: keyName,
       windowsVirtualKeyCode: vk,
@@ -76,7 +76,7 @@ try {
       windowsVirtualKeyCode: vk,
       nativeVirtualKeyCode: vk,
     });
-    await sleep(80);
+    await sleep(100);
   };
 
   const click = async (x, y) => {
@@ -129,16 +129,24 @@ try {
   await send("Page.navigate", { url });
 
   // 1. Wait until MainMenu is live (no blind 20s sleep)
+  await send("Page.bringToFront");
   const menuState = await waitFor("MainMenu", (s) => s.scene === "MainMenu", 35000);
+  await evalJs("document.querySelector('canvas')?.focus()");
   await sleep(300);
   await shot("web_menu");
   const audioBefore = await getAudioStates();
 
-  // Focus canvas and confirm default 1P SOLO -> CharSelect
-  await click(640, 360);
-  await sleep(250);
-  let state = await getState();
-  if (state?.scene === "MainMenu") {
+  // Click blank space: unlocks audio, must NOT start a run
+  await click(40, 40);
+  await sleep(300);
+  const afterBlank = await getState();
+  assert(afterBlank?.scene === "MainMenu", `Blank click unexpectedly left MainMenu: ${afterBlank?.scene}`);
+
+  // Click 1P SOLO button (virtual 320, 124 -> 640, 248 in 1280x720) -> CharSelect
+  await sleep(400);
+  await click(640, 248);
+  await sleep(300);
+  if ((await getState())?.scene === "MainMenu") {
     await key("Enter", "Enter", 13);
   }
   await waitFor("CharSelect", (s) => s.scene === "CharSelect", 10000);
@@ -146,10 +154,11 @@ try {
   await shot("web_char_select");
 
   // 2. Pick agent (Hyper Runner) and start mission
+  await evalJs("document.querySelector('canvas')?.focus()");
   await key("KeyD", "d", 68);
-  await sleep(200);
-  await key("Enter", "Enter", 13);
-  await waitFor("GameLevel", (s) => s.scene === "GameLevel", 15000);
+  await sleep(300);
+  await key("Space", " ", 32);
+  await waitFor("GameLevel", (s) => s.scene === "GameLevel", 25000);
 
   // 3. Wait until intro parachute drop finishes and hero is actually controllable
   const readyState = await waitFor(

@@ -37,6 +37,9 @@ var _rank: Dictionary
 
 
 func _ready() -> void:
+	if Game.demo_mode:
+		Game.exit_demo()
+		return
 	Engine.time_scale = 1.0
 	result = Game.last_result if not Game.last_result.is_empty() else {
 		"cleared": false, "missions": 0, "base_score": Game.score, "bonuses": [], "score": Game.score, "time": Game.run_time,

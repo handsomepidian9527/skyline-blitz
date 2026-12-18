@@ -13,7 +13,7 @@ const MENU_START_Y := 112.0
 const MENU_ROW_H := 28.0
 const IDLE_DEMO_TIME := 25.0
 ## Flipped to true once v1.2 ARCADE DEMO is wired.
-const DEMO_ENABLED := false
+const DEMO_ENABLED := true
 const FLAME_ARROW := preload("res://assets/sprites/fx/flame_arrow_frames.tres")
 
 var _t := 0.0
