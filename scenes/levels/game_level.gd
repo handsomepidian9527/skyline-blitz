@@ -25,7 +25,8 @@ const INTRO_START_Y := -10.0
 const INTRO_FALL_SPEED := 120.0
 const INTRO_POSE_TIME := 0.7
 const INTRO_TIMEOUT := 6.0
-const INTRO_BANNER_TIME := 3.2
+const INTRO_BANNER_TIME := 1.4
+const LEVEL_BANNER_TIME := 1.1
 const INTRO_CANOPY_OFFSET := Vector2(0, -106)
 
 var ending := false
@@ -72,7 +73,7 @@ func _ready() -> void:
 	AudioManager.play_bgm(&"stage")
 	if drop:
 		_begin_intro_drop()
-	hud.show_banner("MISSION %d START!" % Game.mission, INTRO_BANNER_TIME if drop else 2.2)
+	hud.show_banner("MISSION %d START!" % Game.mission, INTRO_BANNER_TIME if drop else LEVEL_BANNER_TIME)
 	AudioManager.play_sfx(&"ftj_alert")
 
 

@@ -92,6 +92,7 @@ var melee_strike := false
 ## Engine.time_scale the game wants (boss slow-mo). Hitstop temporarily overrides it.
 var base_time_scale := 1.0
 var _hitstop_frames := 0
+var _web_state_t := 0.0
 
 
 func _ready() -> void:
@@ -148,6 +149,58 @@ func _process(delta: float) -> void:
 		_combo_left -= delta
 		if _combo_left <= 0.0:
 			break_combo()
+	if OS.has_feature("web"):
+		_web_state_t -= delta / maxf(Engine.time_scale, 0.01)
+		if _web_state_t <= 0.0:
+			_web_state_t = 0.08
+			_publish_web_state()
+
+
+func get_debug_snapshot() -> Dictionary:
+	var scene := get_tree().current_scene
+	var scene_name := String(scene.name) if scene else ""
+	var p1: Player = null
+	var p2: Player = null
+	for n in get_tree().get_nodes_in_group(&"player"):
+		if n is Player:
+			if n.player_index == 0:
+				p1 = n
+			elif n.player_index == 1:
+				p2 = n
+	var level_node: Node = scene
+	if p1 and p1.get_parent() and p1.get_parent().has_method("is_intro_active"):
+		level_node = p1.get_parent()
+	var intro_active := false
+	if level_node and level_node.has_method("is_intro_active"):
+		intro_active = bool(level_node.call("is_intro_active"))
+	var demo_active := false
+	if level_node and level_node.has_method("is_demo_mode"):
+		demo_active = bool(level_node.call("is_demo_mode"))
+	return {
+		"scene": scene_name,
+		"mode": "coop" if mode == Mode.COOP else "solo",
+		"mission": mission,
+		"score": score,
+		"combo": combo,
+		"paused": get_tree().paused,
+		"timeScale": Engine.time_scale,
+		"introActive": intro_active,
+		"demoActive": demo_active,
+		"audioUnlocked": AudioManager.audio_unlocked,
+		"controlsEnabled": p1 != null and p1.controls_enabled and not intro_active,
+		"bombs": p1.grenades if p1 else -1,
+		"p1Health": p1.health if p1 else -1,
+		"p1Downed": p1.downed if p1 else false,
+		"p2Health": p2.health if p2 else -1,
+		"p2Downed": p2.downed if p2 else false,
+		"p2Bombs": p2.grenades if p2 else -1,
+		"grenadesInFlight": get_tree().get_nodes_in_group(&"grenade").size(),
+		"crtEnabled": ScreenFx.crt_enabled,
+	}
+
+
+func _publish_web_state() -> void:
+	JavaScriptBridge.eval("window.__skyline = %s;" % JSON.stringify(get_debug_snapshot()))
 
 
 # --- Score --------------------------------------------------------------------------
@@ -235,6 +288,7 @@ func reset() -> void:
 	set_mode(Mode.SOLO)
 	p2_character = character_id
 	_hitstop_frames = 0
+	ScreenFx.cancel_slow_mo()
 	base_time_scale = 1.0
 	Engine.time_scale = 1.0
 	score = 0
@@ -336,13 +390,14 @@ func finish(_cleared := false, _remaining_health := 0) -> Dictionary:
 
 func goto(path: String) -> void:
 	_hitstop_frames = 0
+	ScreenFx.cancel_slow_mo()
 	base_time_scale = 1.0
 	Engine.time_scale = 1.0
 	AudioManager.stop_all_loops()
+	get_tree().paused = false
 	if route_hook.is_valid():
 		route_hook.call(path)
 		return
-	get_tree().paused = false
 	get_tree().change_scene_to_file.call_deferred(path)
 
 

@@ -221,6 +221,7 @@ func release_audio_resources() -> void:
 		if is_instance_valid(player):
 			player.stop()
 			player.stream = null
+			player.queue_free()
 	_loops.clear()
 	_sfx_cache.clear()
 	_bgm_cache.clear()
@@ -241,6 +242,8 @@ func play_sfx(key: StringName, pitch_variance: float = 0.05, volume_db: float = 
 		return
 	_last_played[key] = now
 	var p := _pick_voice()
+	if p.playing:
+		p.stop()
 	p.stream = stream
 	p.pitch_scale = 1.0 + randf_range(-pitch_variance, pitch_variance)
 	p.volume_db = volume_db
@@ -255,6 +258,8 @@ func play_voice(key: StringName, volume_db: float = 2.0) -> void:
 	var stream := get_sfx_stream(key)
 	if stream == null:
 		return
+	if _announcer.playing:
+		_announcer.stop()
 	_announcer.stream = stream
 	_announcer.pitch_scale = 1.0
 	_announcer.volume_db = volume_db + (4.0 if key == &"vo_vibe_coding" else 0.0)
