@@ -4,6 +4,32 @@
 
 ---
 
+## [2026-12-27] 修正 P0 Godot 4.7.2 Web Audio 匯流排迴圈靜音問題（已完成且驗證，待 itch.io 重傳與實機聽感確認）
+
+### 摘要
+於 itch.io 實際瀏覽器遊玩時回報 Chrome 與 Safari 皆完全無聲（但 `AudioContext.state` 為 `running` 且獨立 oscillator 測試音可正常發聲）。經 CDP WebAudio 圖譜攔截確認根因為 **Godot 4.7.2 Web 橋接層 `index.js` 在執行期呼叫 `AudioServer.add_bus()` 時觸發 off-by-one `move` bug**，造成 `Master` 脫離 `AudioDestinationNode` 並形成 zero-delay feedback cycle，瀏覽器依 Web Audio 規範靜默整條音訊圖。改以靜態 `default_bus_layout.tres` 預宣告 `Master`／`Music`／`SFX` 匯流排後已完全消除迴圈並恢復輸出路徑。
+
+### 新增與變更
+- 還原先前無效的暫時修改：[autoload/audio_manager.gd](autoload/audio_manager.gd)（維持 `main` 原始內容）。
+- 新增 [default_bus_layout.tres](default_bus_layout.tres)：靜態定義 `bus/1`（`Music` -> `Master`）與 `bus/2`（`SFX` -> `Master`），讓 Godot Web 啟動時直接透過 `setCount(3)` 建立匯流排，避免執行期 `add_bus()` 觸發 `Bus.move()` 錯誤。
+- 更新 [project.godot](project.godot)：於 `[audio]` 區段加入 `buses/default_bus_layout="res://default_bus_layout.tres"`。
+- 重新匯出乾淨 WebGL 建置並重建 [dist/skyline-blitz-web-v1.2.1.zip](dist/skyline-blitz-web-v1.2.1.zip)（**20,849,620 bytes**，9 個根目錄檔案；`index.pck` **11,264,452 bytes**）。未更動既有回退檔 `dist/skyline-blitz-web-v1.2.zip`、影片及 `.junie/plans/.idea/`。
+
+### 驗證結果（本輪實際執行）
+- **WebAudio 圖譜 CDP 實測**（對解壓至 `/tmp/sb_web_verify` 之新版 `dist/skyline-blitz-web-v1.2.1.zip` 執行，測完清除）：
+  - `ctxStates: ["running"]`、`audioUnlocked: true`
+  - **`hasCycle: false`**（`cycles: []`）
+  - **`srcToDest: true`**、**`workletToDest: true`**
+  - 匯流排拓撲確認正確：`Music`（`GainNode#4->#5->#6`）與 `SFX`（`GainNode#7->#8->#9`）皆匯入 `Master`（`GainNode#1->#2->#3`）再接至 `AudioDestinationNode#0`。
+- **Chrome WebGL 煙測**：`tools/web/smoke_test.mjs` 通過（`ok: true`、`menuScene: "MainMenu"`、`bombsBefore: 10`、`bombsAfter: 9`、`resumedPaused: false`、`audioBefore: ["running"]`、`audioAfter: ["running"]`、`exceptions: []`）。
+- **音訊相關自動測試**：`./tools/run_tests.sh 7 8` 通過（`phase 7: 61 ok checks, 0 failures`、`phase 8: 125 ok checks, 0 failures`）。
+
+### 未驗證／待處理項目
+- **尚未重傳至 itch.io**，亦尚未由先生於真實喇叭之 Chrome 與 Safari 完成最終人耳聽感確認。
+- 本輪僅重跑 Phase 7、8 音訊相關測試與 WebAudio 圖譜／煙測；未重跑全套 14 階段測試（其餘未改動模組沿用先前 960 checks 結果）。
+
+---
+
 ## [2026-12-27] v1.2.1 正式收斂、乾淨 Web 匯出與 GitHub `main` 推送（已完成且驗證，進入功能凍結）
 
 ### 摘要
