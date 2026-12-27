@@ -28,7 +28,7 @@
 
 ## 啟動與 Web
 
-安裝 Godot 4.7（開發環境為 4.7.2），在 Godot 開啟本資料夾的 `project.godot`，按 F5 執行專案，或執行 `godot --path .`。執行 `./tools/run_tests.sh` 可跑 14 階段自動回歸測試。
+安裝 Godot 4.7（開發環境為 4.7.2），在 Godot 開啟本資料夾的 `project.godot`，按 F5 執行專案，或執行 `godot --path .`。執行 `./tools/run_tests.sh` 可跑 14 階段自動回歸測試（v1.2.1 共 **960 項通過、0 failures**）。
 
 安裝對應 Godot Web 匯出範本後，執行：
 
@@ -46,7 +46,7 @@ python3 -m http.server 8765 --directory build/web
 
 ## JetBrains 與 AI 工作流
 
-本作在 **JetBrains Rider** 中結合 **Junie** 採分階段規格驅動開發（Stage A–C 與 v1.0 → v1.2.1 迭代），並搭配自動化回歸測試與真實 Chrome WebGL 煙測驗證。`.idea/` 與 `.junie/` 保留於專案目錄作為工作流證明（本機 `workspace.xml` 等私人環境檔已透過 `.idea/.gitignore` 排除）。
+本作在 **JetBrains Rider** 中結合 **Junie** 採分階段規格驅動開發（Stage A–C 與 v1.0 → v1.2.1 迭代），並搭配自動化回歸測試（14 階段、960 項通過）與真實 Chrome WebGL 煙測驗證。`.idea/` 與 `.junie/` 保留於專案目錄作為工作流證明（本機 `workspace.xml` 等私人環境檔已透過 `.idea/.gitignore` 排除）；完整案例請見 [AI_SHOWCASE.md](AI_SHOWCASE.md)。
 
 <a id="english"></a>
 ## English
@@ -60,4 +60,4 @@ Skyline Blitz is an original 2D pixel-art side-scrolling arcade shooter inspired
 
 See the bilingual control table above. Open `project.godot` with Godot 4.7 (developed with 4.7.2), run `./tools/run_tests.sh` for the 14-phase headless regression suite, or use the Web export and local server commands above. The Web preset is single-threaded; interact with the page to unlock audio. The project's art, music, voices, and naming are original, with no official Riot or SNK assets; Metal Slug is mentioned only as an inspiration. The project is available under the MIT License.
 
-Developed in **JetBrains Rider** with **Junie** using staged, spec-driven iterations (Stages A–C and v1.0 → v1.2.1), backed by automated regression suites and real Chrome WebGL smoke testing. The `.idea/` and `.junie/` directories are retained as workflow evidence, with local IDE state excluded via `.idea/.gitignore`.
+Developed in **JetBrains Rider** with **Junie** using staged, spec-driven iterations (Stages A–C and v1.0 → v1.2.1), backed by automated regression suites (14 phases, 960 passing checks, 0 failures) and real Chrome WebGL smoke testing. The `.idea/` and `.junie/` directories are retained as workflow evidence, with local IDE state excluded via `.idea/.gitignore`. See [AI_SHOWCASE.md](AI_SHOWCASE.md) for the full workflow case study.

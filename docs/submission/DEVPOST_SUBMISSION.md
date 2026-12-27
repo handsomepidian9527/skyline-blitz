@@ -1,6 +1,6 @@
 # Skyline Blitz — Devpost Submission Package (v1.2.1)
 
-> Ready to copy-paste into Devpost after Jarvis review. Placeholders marked `[TO FILL]` require your live links before hitting Submit.
+> Concise summary version. For the complete field-by-field manual copy-paste guide (with character/word counts, itch.io, YouTube, and checklist), see [`docs/submission/DEVPOST_MANUAL_SUBMISSION_GUIDE.md`](DEVPOST_MANUAL_SUBMISSION_GUIDE.md).
 
 ---
 
@@ -23,9 +23,10 @@ Ship code. Dodge bugs. Fuel the jet. A Neo-Geo-inspired pixel-art arcade shooter
 
 ## Submission Links
 
-- **GitHub Repository (Public, MIT License):** https://github.com/handsomepidian9527/skyline-blitz *(Note: `origin/main` is currently at v1.0 `665a0b3`; v1.2.1 is staged locally on `fix/v1.2-acceptance` awaiting push after review.)*
-- **Live Playable Demo (itch.io HTML5 WebGL):** `[TO FILL — upload dist/skyline-blitz-web-v1.2.1.zip]`
-- **Demo Video (YouTube Public, ≤ 3 min):** `[TO FILL — upload dist/film/Skyline-Blitz-v1.2.mp4 (2:21, 1080p, H.264/AAC, English SRT)]`
+- **GitHub Repository (Public, MIT License):** https://github.com/handsomepidian9527/skyline-blitz
+- **Bonus Case Study (`Best AI-Powered Workflow Story`):** https://github.com/handsomepidian9527/skyline-blitz/blob/main/AI_SHOWCASE.md
+- **Live Playable Demo (itch.io HTML5 WebGL):** `[TO FILL — upload dist/skyline-blitz-web-v1.2.1.zip (19.88 MiB)]`
+- **Demo Video (YouTube Public, ≤ 3 min):** `[TO FILL — upload dist/film/Skyline-Blitz-v1.2.mp4 (v1.2 Gameplay & Workflow Demo, 2:21, 1080p H.264/AAC, English SRT)]`
 
 ---
 
@@ -59,7 +60,7 @@ We wanted to build a booth-ready arcade mini-game that fans can pick up in secon
 
 ## Accomplishments That We're Proud Of
 
-- Built a complete, replayable 1P/2P arcade experience from scratch with **100% original** art, music, voices, and developer humor—packaged as a self-contained HTML5 ZIP ready for instant browser play.
+- Built a complete, replayable 1P/2P arcade experience from scratch with **100% original** art, music, voices, and developer humor—packaged as a clean 19.88 MiB single-threaded HTML5 ZIP ready for instant browser play.
 - Maintained **960 passing checks with 0 failures** across 14 automated test phases from v1.0 through v1.2.1, catching subtle regressions early.
 - Verified live WebGL gameplay end-to-end in Google Chrome (including IndexedDB leaderboard persistence across page reloads and a full 2P clear from Mission 1 into Mission 2 on v1.2, plus fresh smoke testing on v1.2.1).
 - Caught and resolved real pre-submission defects during integration acceptance (`Pause + R` demo soft-lock, `SETTINGS` mouse hitbox offset, and Boss HP bar / banner overlap).
@@ -93,8 +94,8 @@ The result is a fast-moving solo hackathon project that didn't sacrifice enginee
 ## Media & Gallery Checklist (Before Submitting)
 
 - [ ] Upload **video**: `dist/film/Skyline-Blitz-v1.2.mp4` to YouTube (Public, 2:21, with `dist/film/Skyline-Blitz.en.srt` captions)
-- [ ] Upload **Web build**: `dist/skyline-blitz-web-v1.2.1.zip` to itch.io (HTML5, `1280 × 720`, Fullscreen enabled)
-- [ ] Push local branch `fix/v1.2-acceptance` → merge/update `main` on GitHub **after** Jarvis confirms
+- [ ] Upload **Web build**: `dist/skyline-blitz-web-v1.2.1.zip` (19.88 MiB) to itch.io (HTML5, `1280 × 720`, Fullscreen enabled)
+- [ ] Confirm `main` on GitHub includes v1.2.1 + `AI_SHOWCASE.md` + `DEVPOST_MANUAL_SUBMISSION_GUIDE.md`
 - [ ] Attach **Gallery screenshots** (pick 4–6):
   - `docs/screenshots/v12_menu.png` (Main Menu)
   - `docs/screenshots/v12_char_select.png` (3 Agents w/ gear silhouettes & CHARGE rates)

@@ -4,6 +4,31 @@
 
 ---
 
+## [2026-12-27] v1.2.1 正式收斂、乾淨 Web 匯出與 GitHub `main` 推送（已完成且驗證，進入功能凍結）
+
+### 摘要
+依 Jarvis 審查核准，完成 `v1.2.1` 正式交件候選版本收斂：排除 `export_presets.cfg` 中不必要的 `dist/*` 等目錄、重新匯出乾淨單執行緒 WebGL ZIP（瘦身至 **19.88 MiB**）、新增選配獎項案例文件 `AI_SHOWCASE.md` 與逐欄人工填寫指南 `docs/submission/DEVPOST_MANUAL_SUBMISSION_GUIDE.md`，完成全套隱私／密鑰／遠端檢查後快轉合併至 `main` 並正常推送 GitHub。**自此 `Skyline Blitz` 進入功能凍結。**
+
+### 新增與變更
+- [export_presets.cfg](export_presets.cfg)：`exclude_filter` 補上 `dist/*, build/*, .agents/*, .scratch/*, .backups/*`；另於本機 gitignored `dist/` 建立 `.gdignore` 並移除 `dist/submission_pack*` 內舊有 26 個 `.import` 側檔（未刪除任何原始圖片、ZIP 或影片）。
+- [AI_SHOWCASE.md](AI_SHOWCASE.md)：新增純證據導向之 **Best AI-Powered Workflow Story** 英文案例（如實揭露 Rider + Junie 與後續 AI 輔助審核／驗證流程，不虛構未使用的 JetBrains Air 或 GRID API）。
+- [DEVPOST_MANUAL_SUBMISSION_GUIDE.md](docs/submission/DEVPOST_MANUAL_SUBMISSION_GUIDE.md)：新增 17 欄 Devpost 逐欄人工填寫指南（含字數統計、官方規則對照、`UNKNOWN` 提交狀態標示、itch.io、YouTube、Gallery 與 Step 1–6 Checklist；公開 Repo 僅使用相對路徑避免洩漏本機路徑）。
+- [README.md](README.md)、[DEVPOST_SUBMISSION.md](docs/submission/DEVPOST_SUBMISSION.md)：補上 `AI_SHOWCASE.md` 與 `DEVPOST_MANUAL_SUBMISSION_GUIDE.md` 連結，更新測試數（960）與乾淨 ZIP 大小（19.88 MiB）。
+- 既有回退檔完整保留：`dist/skyline-blitz-web-v1.2.zip`（21,191,750 bytes）、`dist/film/Skyline-Blitz-v1.2.mp4`、`Skyline-Blitz-v1.2.webm`、`Skyline-Blitz.en.srt`。
+
+### 驗證結果（本輪實際執行）
+- **乾淨 Web 匯出驗證**：`godot --headless --path . --export-release "Web" build/web/index.html` 成功；匯出紀錄中 `res://dist/`、`res://.agents/`、`res://docs/` 皆為 **`0` 筆**。`dist/skyline-blitz-web-v1.2.1.zip`：**20,849,240 bytes（19.88 MiB）**，`index.pck` 由 14,649,808 bytes 降至 **11,263,404 bytes**（9 根目錄檔，`index.html` 位於根目錄）。
+- **完整回歸測試**：`./tools/run_tests.sh` 14 階段全過（exit code `0`，**960 ok checks、0 failures**，耗時 1m54s）。
+- **Chrome WebGL 煙測**：解壓 `dist/skyline-blitz-web-v1.2.1.zip` 至 `/tmp`（測完清除）執行 `tools/web/smoke_test.mjs`：**`ok: true`、`bombs 10→9`、`resumedPaused: false`、`audio suspended→running`、`exceptions: []`**（13s）。
+- **隱私／密鑰／歷史檢查**：所有追蹤檔案掃描無本機 `/Users/` 路徑、無 API key／token／私鑰；`.junie/plans/.idea/` 維持未追蹤；無 force push、未刪除 `feature/v1.2` 或 `fix/v1.2-acceptance`。
+
+### 未驗證／待先生手動處理項目
+- 尚未於真實瀏覽器開啟公開 GitHub 後親自上傳 itch.io、YouTube 與填寫／送出 Devpost（依指示嚴禁自動代送）。
+- Devpost 實際提交狀態與部分表單字數上限標記為 `UNKNOWN` / `UNCONFIRMED`，須由先生登入後現場核對。
+- 既有 `Skyline-Blitz-v1.2.mp4`（2:21）保留標示為 **`v1.2 Gameplay & Workflow Demo`**；是否改用獨立 Throughline 實驗室製作之新影片，待先生與 Jarvis 比較後決定。
+
+---
+
 ## [2026-12-27] 最終交件前整合驗收與最小必要修正 v1.2.1（已完成隔離分支修正且驗證，未推送遠端／未提交 Devpost）
 
 ### 摘要
