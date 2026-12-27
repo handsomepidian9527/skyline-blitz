@@ -271,7 +271,7 @@ func _handle_modal_input(event: InputEvent) -> void:
 
 func _handle_settings_click(pos: Vector2, box: Rect2) -> void:
 	for row in 4:
-		var ry := box.position.y + 46.0 + row * 30.0
+		var ry := box.position.y + 54.0 + row * 34.0
 		if pos.y >= ry - 6.0 and pos.y <= ry + 18.0:
 			_settings_row = row
 			if row < 2:

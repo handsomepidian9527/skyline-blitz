@@ -321,11 +321,18 @@ func is_warning_showing() -> bool:
 	return _warning_t > 0.0
 
 
+func _boss_bar_rect() -> Rect2:
+	if Game.demo_mode:
+		return Rect2(BOSS_BAR.position.x, 290.0, BOSS_BAR.size.x, BOSS_BAR.size.y)
+	return BOSS_BAR
+
+
 func show_boss_bar(boss: EnemyBase) -> void:
 	_boss = boss
+	var bar := _boss_bar_rect()
 	_boss_label.text = boss.boss_title if not boss.boss_title.is_empty() else "LEGACY CODE MECH"
 	_center(_boss_label)
-	_boss_label.position.y = BOSS_BAR.position.y - 13.0
+	_boss_label.position.y = bar.position.y - 13.0
 	_boss_ratio = float(boss.hp) / boss.max_hp
 	_boss_shown = 0.0
 	boss.hp_changed.connect(func(hp: int, m: int) -> void: _boss_ratio = float(hp) / m)
@@ -479,7 +486,7 @@ func _process(delta: float) -> void:
 	_mission_label.visible = _mission
 	if _banner_t > 0.0:
 		_banner_t -= delta
-	_banner_label.visible = _banner_t > 0.0 and (_banner_t > 0.6 or fmod(_banner_t, 0.16) > 0.08)
+	_banner_label.visible = _banner_t > 0.0 and _callout_t <= 0.0 and (_banner_t > 0.6 or fmod(_banner_t, 0.16) > 0.08)
 	_mission_sub.visible = _mission and fmod(_blink, 1.0) < 0.7
 	_update_act(delta)
 	_update_callout(delta)
@@ -765,8 +772,9 @@ func _draw_ai_energy() -> void:
 func _draw_boss_bar() -> void:
 	if _boss == null or not is_instance_valid(_boss):
 		return
-	UiKit.bevel_panel(_panel, BOSS_BAR.grow(4).grow_individual(0, 14, 0, 0), UiKit.NEON_RED, 6.0)
-	UiKit.slant_bar(_panel, BOSS_BAR, minf(_boss_ratio, _boss_shown), UiKit.NEON_RED, 10)
+	var bar := _boss_bar_rect()
+	UiKit.bevel_panel(_panel, bar.grow(4).grow_individual(0, 14, 0, 0), UiKit.NEON_RED, 6.0)
+	UiKit.slant_bar(_panel, bar, minf(_boss_ratio, _boss_shown), UiKit.NEON_RED, 10)
 
 
 func _draw_tank_row(y: float) -> void:

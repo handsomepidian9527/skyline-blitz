@@ -99,6 +99,18 @@ func _test_demo_timeline_and_pause() -> void:
 	demo.seek_time(75.5)
 	var boss := demo.level.get_node(^"BossZone/Boss") as BossMech
 	_check(demo.segment == 5 and boss.is_in_overheat_phase(), "75 s enters Legacy Mainframe Mech Overheat Phase 2")
+	_check(demo.hud._boss_bar_rect().end.y < 318.0, "ARCADE DEMO boss bar clears demo hint & bottom strip")
+
+	# Pause + R during ARCADE DEMO restarts demo rather than soft-locking normal level
+	var pm: PauseMenu = demo.level.get("pause_menu")
+	_routed = ""
+	pm.open()
+	var r_ev := InputEventKey.new()
+	r_ev.physical_keycode = KEY_R
+	r_ev.pressed = true
+	pm._unhandled_input(r_ev)
+	_check(_routed == Game.SCENE_DEMO and Game.demo_mode, "Pause + R during ARCADE DEMO restarts SCENE_DEMO with demo_mode=true")
+	_routed = ""
 
 	# Natural finish at 90s
 	demo.seek_time(90.0)

@@ -73,6 +73,16 @@ func _test_main_menu_v11() -> void:
 			menu.call("_adjust_setting", 1)
 			_check(ScreenFx.crt_enabled != crt_before, "SETTINGS toggles CRT filter")
 			menu.call("_adjust_setting", 1)
+			var box: Rect2 = menu.call("_modal_rect")
+			var vp_scale: Vector2 = menu.get_viewport().get_visible_rect().size / UiKit.SCREEN
+			var crt_click := InputEventMouseButton.new()
+			crt_click.button_index = MOUSE_BUTTON_LEFT
+			crt_click.pressed = true
+			crt_click.position = Vector2(box.position.x + box.size.x * 0.5, box.position.y + 54.0 + 3.0 * 34.0 + 4.0) * vp_scale
+			var crt_before_click := ScreenFx.crt_enabled
+			menu._unhandled_input(crt_click)
+			_check(ScreenFx.crt_enabled != crt_before_click, "SETTINGS mouse click toggles CRT FILTER row")
+			menu._unhandled_input(crt_click)
 		var esc := InputEventKey.new()
 		esc.keycode = KEY_ESCAPE
 		esc.pressed = true

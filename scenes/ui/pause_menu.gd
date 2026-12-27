@@ -149,7 +149,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		is_open = false
 		Game.in_run = false
-		Game.goto(Game.SCENE_LEVEL)
+		if Game.demo_mode:
+			Game.start_demo(Game.demo_attract)
+		else:
+			Game.goto(Game.SCENE_LEVEL)
 	elif event.is_action_pressed(&"back"):
 		get_viewport().set_input_as_handled()
 		is_open = false
